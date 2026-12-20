@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find Your CEO Era | Chronically Paid</title>
+<meta name="claude:search" content="Interactive preview of Find Your CEO Era, a free 11-question business assessment quiz. A visitor answers questions about skills, work style, capacity and budget and gets a personalized CEO identity, 7-day roadmap and pitch starter. Wine, pink and cream design.">
+<meta name="description" content="A free, personalized business assessment for ambitious people building around real-life capacity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#621d38;--green:#344b36;--pink:#f3d0d5;--cream:#fff6e9;--lime:#d5e48a;--ink:#211c1d;--paper:#fffaf3;--line:#d8c4b8}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fbf2e7;color:var(--ink);font:17px/1.6 'DM Sans',Arial,sans-serif}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;color:var(--wine);line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(40px,9vw,68px)}
+h2{font-size:clamp(28px,6vw,42px)}
+h2:focus,h1:focus{outline:none}
+h4{font-family:'Playfair Display',Georgia,serif;color:var(--wine);font-size:20px;margin:22px 0 6px;line-height:1.25}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 5%;border-bottom:1px solid #dfc7bd}
+.logo{font-family:'Playfair Display',Georgia,serif;font-weight:800;color:var(--wine);text-decoration:none;font-size:19px}
+main{max-width:720px;margin:0 auto;padding:34px 20px 80px;overflow-x:clip}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green);background:var(--lime);padding:5px 10px;margin-bottom:18px}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:40px;background:var(--wine);color:#fff;padding:14px 26px;min-height:48px;cursor:pointer;transition:background .2s,transform .15s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.btn:hover{background:var(--green)}
+button:active{transform:scale(.98)}
+button.ghost{background:transparent;color:var(--wine);box-shadow:inset 0 0 0 1.5px var(--wine)}
+button.ghost:hover{background:var(--pink)}
+button.link{background:none;color:var(--wine);text-decoration:underline;font-weight:500;padding:10px 6px;border-radius:6px}
+button.link:hover{background:none;color:var(--green)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #e83291;outline-offset:3px}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:5px 6px 0 #e8d4c9;margin:26px 0}
+.paper ul{margin:8px 0 0;padding-left:20px}
+.muted{color:#6b5a5e;font-size:15px}
+.screen{animation:in .38s ease both}
+@keyframes in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.progress{display:flex;align-items:center;gap:12px;margin-bottom:24px;font-size:14px;font-weight:600;color:var(--green)}
+.track{flex:1;height:8px;background:var(--pink);border-radius:8px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--wine);border-radius:8px;transition:width .35s ease}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+.hint{margin:12px 0 22px;color:#4f4144}
+.opts{display:grid;gap:10px}
+.opt{position:relative;display:flex;align-items:center;gap:13px;min-height:54px;padding:12px 16px;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover{border-color:var(--wine);transform:translateX(3px)}
+.opt input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid var(--wine);background:#fff;display:grid;place-content:center;cursor:pointer}
+.opt input[type=radio]{border-radius:50%}
+.opt input[type=checkbox]{border-radius:7px}
+.opt input:checked{background:var(--wine)}
+.opt input:checked:before{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.opt:has(input:checked){background:var(--pink);border-color:var(--wine);box-shadow:3px 4px 0 var(--wine)}
+.opt:has(input:focus-visible){outline:3px solid #e83291;outline-offset:2px}
+.opt input:focus-visible{outline:none}
+.field{display:block;margin-top:18px;font-weight:600;font-size:15px}
+.field input,.field textarea,textarea.edit{display:block;width:100%;margin-top:7px;padding:12px 14px;font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px}
+.field textarea{min-height:96px;resize:vertical}
+.field textarea.big{min-height:190px}
+.err{color:#9d1239;font-weight:600;margin:16px 0 0;min-height:1.2em}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:22px}
+.savebar{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:#5d4d51}
+.savebar label{display:flex;gap:10px;align-items:flex-start;min-height:44px;cursor:pointer}
+.savebar input{width:22px;height:22px;accent-color:var(--wine);margin:1px 0 0;flex:none}
+.review{display:grid;gap:12px;margin-top:24px}
+.review div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.review b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.review p{margin:4px 0 0}
+.hero-result{background:var(--wine);color:var(--cream);border-radius:22px;padding:30px 24px;text-align:center}
+.hero-result h1{color:var(--cream);font-size:clamp(34px,8vw,56px);margin:8px 0}
+.hero-result p{margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.toc button{min-height:40px;padding:8px 14px;font-size:14px;font-weight:600;background:var(--paper);color:var(--wine);box-shadow:inset 0 0 0 1px var(--line)}
+.toc button:hover{background:var(--pink)}
+.sec{margin-top:46px;scroll-margin-top:12px}
+.sec>h2{margin-bottom:10px}
+.sec .tag{font:italic 600 21px/1.35 'Playfair Display',Georgia,serif;color:var(--wine);margin:6px 0}
+.sec .soft{color:#6b5a5e;font-size:15px}
+.sec .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px 18px;margin:14px 0}
+.sec .card.main{background:#fbeef0;border-color:#e3b9c1;box-shadow:5px 6px 0 #eed5d9}
+.sec .card h4{margin-top:8px}
+.sec .card p{margin:10px 0}
+.sec .label{display:block;margin-top:10px;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--green)}
+.sec a{color:var(--wine);font-weight:600}
+.sec ul{padding-left:21px;margin:6px 0}
+.sec li{margin:6px 0}
+.sec blockquote{margin:8px 0;padding:12px 16px;background:var(--paper);border-left:4px solid var(--wine);border-radius:0 12px 12px 0}
+textarea.edit{min-height:150px;resize:vertical}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.tools button{padding:10px 18px;min-height:44px;font-size:15px}
+.status{font-size:14px;font-weight:600;color:var(--green)}
+.email{margin-top:46px;background:var(--pink);border-radius:20px;padding:24px 20px}
+.email .check{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-size:15px;min-height:44px}
+.email .check input{width:22px;height:22px;accent-color:var(--wine);flex:none;margin:1px 0 0}
+.email .msg{margin:14px 0 0;font-weight:600}
+.hp{position:absolute!important;left:-9999px}
+.care{margin-top:22px;background:#fff;border:2px solid var(--green);border-radius:16px;padding:16px 18px}
+.founderbar{background:var(--green);color:#fff;font-size:14px;padding:9px 5%;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.founderbar button{background:var(--lime);color:var(--green);min-height:38px;padding:8px 16px;font-size:14px}
+.founderbar button:hover{background:#fff}
+:is(#sec-next,#sec-services){margin-top:26px;background:#c91f78;color:#fff;border-radius:22px;padding:24px 18px 14px;animation:recglow 2.2s ease-in-out infinite}
+:is(#sec-next,#sec-services) h2{color:#fff}
+:is(#sec-next,#sec-services) .soft{color:#fff}
+:is(#sec-next,#sec-services) .card,:is(#sec-next,#sec-services) .card.main{color:var(--ink);background:var(--cream);border:2px solid var(--lime);box-shadow:4px 5px 0 var(--wine);animation:recfloat 3.4s ease-in-out infinite}
+:is(#sec-next,#sec-services) .card~.card{animation-delay:.6s}
+@keyframes recglow{0%,100%{box-shadow:0 0 0 0 rgba(201,31,120,.55),6px 7px 0 var(--lime)}50%{box-shadow:0 0 0 12px rgba(201,31,120,.12),6px 7px 0 var(--lime)}}
+@keyframes recfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media print{header,.founderbar,.toc,.tools,.email,.nav,.noprint,textarea.edit{display:none!important}body{background:#fff}.sec .card{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="noprint"><a class="logo" href="../">Chronically Paid</a><button class="link" id="restart" hidden>Start over</button></header>
+<main id="app"></main>
+
+<noscript><p style="padding:20px">This assessment needs JavaScript turned on to personalize your roadmap.</p></noscript>
+<script>
+/**
+ * Chronically Paid - Find Your CEO Era
+ * Personalization engine v2.0
+ *
+ * ONE file, used in two places:
+ *   1. the website (inlined into ceo-era/index.html)
+ *   2. Google Apps Script (pasted as Engine.gs) to build the roadmap email
+ * That is what guarantees the emailed results match the on-screen results.
+ *
+ * Deterministic. No network, no AI calls, no dates, no randomness.
+ */
+var CPEngine = (function () {
+  'use strict';
+
+  var VERSION = '2.0';
+
+  function o(id, label) { return { id: id, label: label }; }
+
+  /* ------------------------------------------------------------------ QUESTIONS */
+  var QUESTIONS = [
+    { key: 'stage', type: 'single', title: 'Where are we at, babe?', hint: 'Pick the one that feels closest.',
+      other: 'other', options: [
+        o('scratch', "I'm starting completely from scratch."),
+        o('research', "I've been researching but haven't officially started."),
+        o('created', "I've created content but haven't made money from it."),
+        o('few', "I've landed a few paid opportunities."),
+        o('established', 'I already have an established business.'),
+        o('rebuilding', "I'm rebuilding or returning after taking a break."),
+        o('other', 'Something else.')] },
+    { key: 'skills', type: 'multi', title: 'What are you naturally good at or interested in?', hint: 'Select everything that feels like you. The stuff that feels too easy to count totally counts.',
+      other: 'other', exclusive: ['unsure'], note: 'Any other interests or skills?', options: [
+        o('beauty', 'Beauty, skincare or fashion'), o('wellness', 'Health, wellness or lifestyle'),
+        o('home', 'Home, food or everyday living'), o('video', 'Creating videos or photography'),
+        o('writing', 'Writing and storytelling'), o('design', 'Graphic design or creative work'),
+        o('research', 'Research and organization'), o('tech', 'Technology and AI'),
+        o('teaching', 'Teaching or explaining things'), o('marketing', 'Marketing and strategy'),
+        o('unsure', "I'm honestly not sure yet"), o('other', 'Other')] },
+    { key: 'styles', type: 'multi', title: 'How do you actually enjoy creating or working?', hint: "You do NOT have to be an influencer or show your face for this. Select all that sound good.",
+      other: 'other', options: [
+        o('camera', 'Talking on camera'), o('voiceover', 'Voiceovers'), o('faceless', 'Faceless content'),
+        o('demo', 'Product demonstrations'), o('photo', 'Photography'), o('writing', 'Writing'),
+        o('bts', 'Behind-the-scenes work'), o('design', 'Designing things'), o('strategy', 'Research and strategy'),
+        o('clients', 'Working directly with clients'), o('solo', 'Working independently'),
+        o('open', "I'm open to experimenting"), o('other', 'Other')] },
+    { key: 'battery', type: 'single', title: 'What does your battery usually look like?', hint: "Just how working feels for you. No diagnoses or medical info needed, and there's no wrong answer.",
+      note: 'Anything about your best hours, time available or flexibility you need?', options: [
+        o('very', 'Very limited and unpredictable.'),
+        o('bursts', 'I can usually manage small tasks in short bursts.'),
+        o('mixed', 'Some days are productive, others are complete rest days.'),
+        o('hours', 'I can manage a few consistent hours most days.'),
+        o('steady', 'I have relatively consistent capacity but want better boundaries.'),
+        o('complex', 'My circumstances are difficult to categorize.')] },
+    { key: 'goal', type: 'single', title: "What's the financial vision?", hint: 'This shapes your plan. It is an aspiration, and nobody here is going to promise you a number.',
+      other: 'other', note: 'Got a personal income goal in mind? (totally optional, stays on your device)', options: [
+        o('first', 'I want to make my first dollar independently.'),
+        o('spending', 'I want some additional spending money.'),
+        o('household', 'I want to contribute toward household expenses.'),
+        o('replace', 'I want to replace my current income.'),
+        o('k3', 'I want to build toward $3,000-$5,000 months.'),
+        o('k10', 'I want to build toward $10,000+ months.'),
+        o('grow', 'I want to grow an existing business.'),
+        o('freedom', "I want financial freedom but haven't established a number yet."),
+        o('other', 'Other')] },
+    { key: 'blockers', type: 'multi', title: "Girl, what's REALLY holding you back?", hint: 'Select everything that applies.',
+      other: 'other', note: 'Want to elaborate?', options: [
+        o('start', "I don't know where to start."), o('energy', 'My energy is unpredictable.'),
+        o('exec', 'I struggle with executive dysfunction.'), o('anxious', 'I get anxious talking to brands.'),
+        o('notgood', "I don't know what I'm good at."), o('rejection', "I'm scared of rejection."),
+        o('money', "I don't have much money to invest."), o('overwhelm', "I'm overwhelmed by all the information."),
+        o('noportfolio', "I don't have a portfolio or media kit."), o('noclients', "I don't know how to find paying clients."),
+        o('pricing', "I don't know how to price my services."), o('consistency', 'I struggle with consistency.'),
+        o('alone', "I'm already working but doing everything myself."), o('chasing', "I'm constantly chasing payments or managing deadlines."),
+        o('other', 'Something else entirely.')] },
+    { key: 'resources', type: 'multi', title: 'What are we working with?', hint: "Select what you already have. We're not about to send you on a shopping spree for equipment.",
+      other: 'other', exclusive: [], options: [
+        o('phone', 'Smartphone'), o('computer', 'Computer or tablet'), o('products', 'Products I already own'),
+        o('footage', 'Existing content or footage'), o('social', 'Social media accounts'), o('portfolio', 'Portfolio'),
+        o('mediakit', 'Media kit'), o('partnerships', 'Previous brand partnerships'), o('clients', 'Existing clients'),
+        o('website', 'Business website'), o('ai', 'AI tools'), o('systems', 'Business management systems'),
+        o('limited', 'Very limited resources'), o('other', 'Other')] },
+    { key: 'support', type: 'single', title: 'How would you like to be supported?', hint: '', options: [
+        o('teach', 'Teach me everything so I can do it myself.'),
+        o('guide', 'Give me a clear roadmap and help me figure things out.'),
+        o('templates', 'Give me templates and systems that make things easier.'),
+        o('dfy', 'Girl, I would rather someone do it for me.'),
+        o('combo', 'A combination of these.'),
+        o('unsure', "I'm not sure yet.")] },
+    { key: 'budget', type: 'single', title: "What's your realistic investment budget right now?", hint: '$0 is a completely valid answer and you get the exact same full roadmap.', options: [
+        o('zero', '$0. I need free resources.'), o('u50', 'Under $50.'), o('b100', '$50-$100.'),
+        o('b200', '$100-$200.'), o('b350', '$200-$350.'), o('b800', '$350-$800.'),
+        o('over', 'Over $800 if it genuinely makes sense.'), o('unsure', "I'm not sure."), o('private', "I'd prefer not to answer.")] },
+    { key: 'delegate', type: 'multi', title: 'What would you love to take off your plate?', hint: 'Dream a little. Select all of them if you want.',
+      other: 'other', exclusive: ['notready', 'dontknow'], options: [
+        o('finding', 'Finding business opportunities'), o('pitches', 'Writing pitches and emails'),
+        o('followup', 'Following up'), o('ideas', 'Creating content ideas'), o('scripts', 'Writing scripts'),
+        o('meetings', 'Preparing for meetings'), o('deadlines', 'Managing deadlines'), o('negotiating', 'Negotiating'),
+        o('payments', 'Tracking payments'), o('design', 'Designing my portfolio or media kit'),
+        o('systems', 'Building business systems'), o('organizing', 'Organizing everything'),
+        o('notready', "I'm not ready to delegate yet"), o('dontknow', "I don't know what I could delegate"), o('other', 'Other')] },
+    { key: 'story', type: 'text', title: 'What else should we know about you?', optional: true,
+      hint: "Your ambitions, your circumstances, what you've tried before, what you're scared of, or what your dream business looks like. Whatever you feel comfortable sharing. You never need to share diagnoses, medical records or other sensitive info." }
+  ];
+
+  /* ------------------------------- OPEN-TEXT SIGNALS (matched on the visitor's device) */
+  var SIGNALS = {
+    faceless:  { label: "you'd rather not show your face", re: /faceless|(no|without|hide|hiding|not show\w*|(don'?t|do not|never) (want to |wanna )?show) (my )?face|camera.?shy|(don'?t|do not|hate|never) (want to |wanna |like )?(be(ing)? )?(on camera|film(ing)? myself)|anonym|privacy/i },
+    nocalls:   { label: 'calls and meetings cost you a lot', re: /(hate|avoid|no|can'?t do|dread|without|don'?t (want|like)) (phone |zoom |video )?(calls?|meetings?)|phone anxiety|async/i },
+    bed:       { label: 'you need work you can do resting', re: /\bbed\b|bedbound|bed bound|couch|lying down|laying down|horizontal/i },
+    time:      { label: "you're fitting this around other responsibilities", re: /\bkids?\b|\bbaby\b|toddler|caregiv|caring for|full.?time job|9.?(to|-).?5|day job|school|college/i },
+    burnout:   { label: "you don't want to rebuild into the same burnout", re: /burn(ed|t)? ?out|burning out|exhaust|drained/i },
+    scammed:   { label: "you've been let down or scammed before", re: /scam|ripped off|wasted money|paid for (a )?course|guru/i },
+    ghosted:   { label: "you've tried before and heard nothing back", re: /ghost(ed)?|no (one|body) (answers|replies|responded)|no (reply|replies|response)|never (heard back|replied)|rejected|got turned down/i },
+    plussize:  { label: 'size-inclusive work matters to you', re: /plus.?size|size.?inclusiv|\bcurvy\b|midsize|mid-size/i },
+    pets:      { label: 'your pets could be part of the work', re: /\bpets?\b|\bdogs?\b|\bcats?\b|pupp|kitten/i },
+    digital:   { label: "you're interested in selling something once and delivering it many times", re: /digital products?|e-?books?|templates? (to sell|shop)|etsy|printables?|passive|sell (my )?(templates|guides)/i },
+    admin:     { label: "you're drawn to support work behind someone else's business", re: /virtual assistant|\bva\b|admin work|bookkeep|data entry|help(ing)? (other )?businesses/i },
+    noai:      { label: "you'd rather not rely on AI", re: /(no|hate|without|against|don'?t (want|like|trust)|not use|(don'?t|do not|never) (want to |wanna )?use) (to use |using )?(ai\b|artificial)/i },
+    quiet:     { label: "you work best in writing and on your own time", re: /introvert|quiet|social anxiety|my own pace|own schedule/i }
+  };
+  var SIGNAL_IDS = Object.keys(SIGNALS);
+
+  function detectSignals(text) {
+    var t = String(text || '').replace(/[‘’]/g, "'"), out = [];
+    SIGNAL_IDS.forEach(function (id) { if (SIGNALS[id].re.test(t)) out.push(id); });
+    return out;
+  }
+
+  /* ----------------------------------------------- CATALOG (verified on Gumroad 2026-12-16) */
+  var CATALOG = {
+    hub:     { name: 'Creator Business Hub (free Notion workspace)', price: 0, url: 'https://krissbeauty.gumroad.com/l/FreeNotionTracker', available: true },
+    soft:    { name: 'The Soft Launch CEO', price: 27, url: 'https://krissbeauty.gumroad.com/l/BeginnerUGC', available: true },
+    booked:  { name: 'Booked Before the Pitch', price: 27, url: 'https://krissbeauty.gumroad.com/l/PortfolioGuide', available: true },
+    pitch:   { name: 'Pitch Without the Panic', price: 37, url: 'https://krissbeauty.gumroad.com/l/PitchandLandGuide', available: true },
+    ai:      { name: 'The AI Back Office', price: 27, url: 'https://krissbeauty.gumroad.com/l/AIPlaybook', available: true },
+    master:  { name: 'Master UGC Playbook', price: 67, url: 'https://krissbeauty.gumroad.com/l/MasterUGC', available: true },
+    all:     { name: 'The Learning Club: All Access', price: 127, url: 'https://krissbeauty.gumroad.com/l/UGCBUNDLE', available: true },
+    kit:     { name: 'Done-For-You UGC Media Kit', price: 45, url: 'https://krissbeauty.gumroad.com/l/PortfolioServices?option=Rr8iSEqOdNZtkqpxZ5JFAA%3D%3D', available: true },
+    site:    { name: 'Done-For-You UGC Portfolio Website', price: 75, url: 'https://krissbeauty.gumroad.com/l/PortfolioServices?option=bn-XLylBtubAQM4EiSMUWA%3D%3D', available: true },
+    kitsite: { name: 'Done-For-You UGC Portfolio Website + Media Kit Bundle', price: 99, url: 'https://krissbeauty.gumroad.com/l/PortfolioServices?option=B5HRHCDdl36Ex-4jYaVAiw%3D%3D', available: true },
+    hour:    { name: 'The CEO Power Hour', price: 150, url: 'https://shop.beacons.ai/krissbeauty/65de45b4-e6c4-4a4e-b90e-99b987f2425a?pageViewSource=lib_view&show_back_button=true', available: true },
+    vip:     { name: 'VIP Strategy Session', price: 297, url: 'https://shop.beacons.ai/krissbeauty/c9762e6f-76fc-403b-8cc4-209984ccd53a?pageViewSource=lib_view&show_back_button=true', available: true },
+    /* Approved $797 offer. The live site says it is not open for booking. Flip to true (and add its link) when it is. */
+    makeover:{ name: 'The CEO Business Makeover', price: 797, url: '', available: false }
+  };
+  var BUDGET_CAP = { zero: 0, u50: 49, b100: 100, b200: 200, b350: 350, b800: 800, over: 100000, unsure: 40, private: 40 };
+
+  /* -------------------------------------------------------------------- IDENTITIES */
+  var IDENTITIES = {
+    soft:      { name: 'The Soft Launch CEO', source: 'Named in your spec + found in your existing script', tag: 'You need a clear first move and permission for it to be small.', desc: "You're at the beginning of this (or a new beginning), and what helps most is fewer decisions. One direction, one sample, one person to show it to. You can get fancy later." },
+    quiet:     { name: 'The Quietly Booked CEO', source: 'Named in your spec', tag: "You don't have to be loud to get paid.", desc: 'Your best business probably runs on writing, footage, files and messages you answer when you are ready. It can be faceless, independent and asynchronous without being any less serious.' },
+    battery:   { name: 'The Small Battery CEO', source: 'Named in your spec', tag: 'Your capacity is the blueprint.', desc: 'You need a business that survives a bad week. That means small tasks, reusable work, long deadlines and fewer clients at once. Designing around your energy is a business skill.' },
+    portfolio: { name: 'The Portfolio Perfectionist', source: 'Recovered from your existing script', tag: "You're closer than your drafts folder thinks.", desc: "You have something to show, or you could by next week. The gap is turning it into proof a buyer can look at in 30 seconds. Done and visible is going to beat perfect and hidden." },
+    pitch:     { name: 'The Pitch-Ready CEO', source: 'Recovered from your existing script', tag: 'You need more asks out in the world.', desc: "You don't need another six months of preparing. Your next level is a repeatable way to find the right people, say what you do and follow up without spiraling." },
+    systems:   { name: 'The Systems CEO', source: 'Recovered from your existing script', tag: 'You are the whole company and the company needs help.', desc: "The work itself isn't the whole problem. It's the remembering, chasing, organizing and switching. Your next move is getting the business out of your head and into something that holds it for you." },
+    growth:    { name: 'The Growth CEO', source: 'Recovered from your existing script', tag: "You've proved it works. Now make it pay better for less.", desc: "You are past the beginner advice. The opportunity is in rates, repeat clients, packaging and saying no, so more income doesn't have to mean more hours out of your body." }
+  };
+
+  function has(a, k, id) { return (a[k] || []).indexOf(id) > -1; }
+  function count(a, k, ids) { var n = 0; ids.forEach(function (id) { if (has(a, k, id)) n++; }); return n; }
+  function sig(a, id) { return (a.signals || []).indexOf(id) > -1; }
+  function stageGroup(a) {
+    if (a.stage === 'established') return 'established';
+    if (a.stage === 'few') return 'earning';
+    if (a.stage === 'created') return 'building';
+    if (a.stage === 'rebuilding') return (has(a, 'resources', 'clients') || has(a, 'resources', 'partnerships')) ? 'earning' : 'building';
+    if (a.stage === 'other') {
+      if (has(a, 'resources', 'clients') || has(a, 'resources', 'partnerships')) return 'earning';
+      if (has(a, 'resources', 'footage') || has(a, 'resources', 'portfolio')) return 'building';
+    }
+    return 'new';
+  }
+  function capacityLevel(a) {
+    if (a.battery === 'very' || a.battery === 'bursts') return 0;
+    if (a.battery === 'hours' || a.battery === 'steady') return 2;
+    return 1;
+  }
+
+  function scoreIdentities(a) {
+    var g = stageGroup(a), s = {}, why = {};
+    Object.keys(IDENTITIES).forEach(function (k) { s[k] = 0; why[k] = []; });
+    function add(k, pts, reason) { s[k] += pts; why[k].push(reason); }
+
+    if (a.stage === 'scratch') add('soft', 5, "you're starting from scratch");
+    if (a.stage === 'research') add('soft', 4, "you've researched but haven't started yet");
+    if (a.stage === 'rebuilding') add('soft', 2, "you're coming back and get to build it differently");
+    if (has(a, 'blockers', 'start')) add('soft', 2, "you don't know where to start");
+    if (has(a, 'blockers', 'notgood')) add('soft', 2, "you're not sure what you're good at yet");
+    if (has(a, 'blockers', 'overwhelm') && g === 'new') add('soft', 2, "there's too much information coming at you");
+    if (has(a, 'skills', 'unsure')) add('soft', 1, "you're still figuring out your lane");
+
+    if (has(a, 'styles', 'faceless')) add('quiet', 3, 'you like faceless work');
+    if (has(a, 'styles', 'solo')) add('quiet', 2, 'you like working independently');
+    if (has(a, 'styles', 'bts')) add('quiet', 1, 'you like behind-the-scenes work');
+    if (has(a, 'styles', 'writing')) add('quiet', 1, 'you like working in writing');
+    if (!has(a, 'styles', 'camera') && (a.styles || []).length >= 2) add('quiet', 1, "being on camera didn't make your list");
+    if (has(a, 'styles', 'camera')) s.quiet -= 3;
+    if (has(a, 'blockers', 'anxious')) add('quiet', 1, 'talking to brands makes you anxious');
+    if (sig(a, 'faceless')) add('quiet', 3, "you told us you'd rather not show your face");
+    if (sig(a, 'nocalls')) add('quiet', 2, 'you told us calls and meetings cost you a lot');
+    if (sig(a, 'quiet')) add('quiet', 2, 'you told us you work best on your own terms');
+
+    if (a.battery === 'very') add('battery', 6, 'your battery is very limited and unpredictable');
+    if (a.battery === 'bursts') add('battery', 4, 'you work best in short bursts');
+    if (a.battery === 'mixed') add('battery', 2, 'some days are on and some are full rest days');
+    if (has(a, 'blockers', 'energy')) add('battery', 2, 'your energy is unpredictable');
+    if (sig(a, 'bed')) add('battery', 2, 'you told us you need work you can do resting');
+    if (sig(a, 'burnout')) add('battery', 1, "you don't want to rebuild into burnout");
+
+    if (g === 'building') add('portfolio', 4, "you've made work but it isn't paying you yet");
+    if (has(a, 'blockers', 'noportfolio') && g !== 'established') add('portfolio', 3, "you don't have a portfolio or media kit yet");
+    if (has(a, 'resources', 'footage') && !has(a, 'resources', 'portfolio')) add('portfolio', 2, 'you have footage that could already be proof');
+    if (has(a, 'delegate', 'design')) add('portfolio', 1, 'the portfolio design is something you want off your plate');
+
+    if (has(a, 'resources', 'portfolio')) add('pitch', 3, 'you already have a portfolio');
+    if (has(a, 'resources', 'mediakit')) add('pitch', 1, 'you already have a media kit');
+    if (has(a, 'blockers', 'noclients')) add('pitch', 3, "you don't know how to find paying clients yet");
+    if (has(a, 'blockers', 'rejection')) add('pitch', 1, 'rejection feels scary');
+    if (has(a, 'delegate', 'finding')) add('pitch', 1, 'finding opportunities drains you');
+    if (g === 'earning') add('pitch', 3, "you've already landed paid work");
+    if (sig(a, 'ghosted')) add('pitch', 2, "you've pitched into silence before");
+    if (g === 'new') s.pitch -= 2;
+
+    if (has(a, 'blockers', 'alone')) add('systems', 4, "you're doing everything yourself");
+    if (has(a, 'blockers', 'chasing')) add('systems', 4, "you're chasing payments or deadlines");
+    if (has(a, 'blockers', 'exec')) add('systems', 2, 'executive dysfunction gets in the way');
+    if (has(a, 'blockers', 'consistency') && g !== 'new') add('systems', 1, 'consistency is hard to hold alone');
+    var admin = count(a, 'delegate', ['followup', 'deadlines', 'payments', 'systems', 'organizing']);
+    if (admin >= 2) add('systems', Math.min(admin, 3), 'most of what you want off your plate is admin');
+    if (g === 'new') s.systems -= 3;
+
+    if (g === 'established') add('growth', 6, 'you already have an established business');
+    if (a.goal === 'grow') add('growth', 3, 'you want to grow what exists');
+    if ((a.goal === 'k3' || a.goal === 'k10') && (g === 'earning' || g === 'established')) add('growth', 2, "you're building toward bigger months from real paid experience");
+    if (has(a, 'resources', 'clients')) add('growth', 2, 'you already have clients');
+    if (has(a, 'blockers', 'pricing') && (g === 'earning' || g === 'established')) add('growth', 2, 'pricing is a live problem for you now');
+    if (g === 'new') s.growth -= 5;
+
+    var order = ['soft', 'quiet', 'battery', 'portfolio', 'pitch', 'systems', 'growth'];
+    var ranked = order.slice().sort(function (x, y) { return (s[y] - s[x]) || (order.indexOf(x) - order.indexOf(y)); });
+    if (s[ranked[0]] <= 0) { ranked = [g === 'new' ? 'soft' : (g === 'established' ? 'growth' : 'portfolio')].concat(ranked); why[ranked[0]].push('this is the closest fit for where you are right now'); }
+    var primary = ranked[0], secondary = null;
+    for (var i = 1; i < ranked.length; i++) if (ranked[i] !== primary && s[ranked[i]] >= 3 && s[ranked[i]] >= s[primary] * 0.45) { secondary = ranked[i]; break; }
+    return { primary: primary, secondary: secondary, scores: s, reasons: why[primary], secondaryReasons: secondary ? why[secondary] : [] };
+  }
+
+  /* --------------------------------------------------------------- BUSINESS PATHWAYS */
+  var TAUGHT = 'Chronically Paid teaches this now';
+  var RELATED = 'Related to what Chronically Paid teaches (UGC), not a dedicated course';
+  var BROADER = 'Broader suggestion. Chronically Paid does not currently teach this';
+  function P(id, name, teach, offer, deliver, sample, client, noun, avoid, low, mid, high, ugc) {
+    return { id: id, name: name, teach: teach, offer: offer, deliver: deliver, sample: sample, client: client, noun: noun, avoid: avoid, low: low, mid: mid, high: high, ugc: ugc };
+  }
+  var PATHS = [
+    P('ugc_camera', 'On-camera UGC', TAUGHT, 'Short videos where you talk about or show a product, for brands to use on their pages or ads.', 'Film at home on your phone, edit in a free app, send the file.', 'Film one 15-30 second clip talking about a product you already use.', 'brands', 'on-camera UGC videos', 'Daily posting, live video, or big video bundles with tight turnarounds.', ['Save hooks you love to a swipe file', 'Jot down 3 things you honestly like about a product'], ['Script one 30-second video', 'Edit a clip you already filmed'], ['Film 2-3 videos in one setup', 'Do a discovery call'], true),
+    P('ugc_faceless', 'Faceless UGC', TAUGHT, 'Product videos using hands, close-ups, text on screen and B-roll. No face required.', 'Film surfaces, hands and details in short takes, add captions, send the file.', 'Film three 5-second close-ups of a product you own and join them with one line of text on screen.', 'brands', 'faceless UGC videos', 'Briefs that quietly expect talking-head footage. Confirm faceless is okay before you say yes.', ['Sort your camera roll for usable B-roll', 'Write 5 lines of on-screen text'], ['Cut clips into a 15-second video', 'Caption a finished video'], ['Batch B-roll for several products', 'Set up and shoot a full product sequence'], true),
+    P('ugc_demo', 'Product demonstration videos', TAUGHT, 'Short videos that show how a product works, solves a problem or fits into a routine.', 'Pick one use case, film it step by step in short takes, add text or voice.', 'Film a product you own doing its one main job, in three short shots.', 'product brands', 'product demonstration videos', 'Products that need long setup, heavy lifting or a lot of resets.', ['Write the 3 steps of the demo', 'List the question a shopper would ask first'], ['Film one step at a time', 'Add text to each step'], ['Film the full demo in one session', 'Make two versions for different hooks'], true),
+    P('voiceover', 'Voiceover content', RELATED, 'Narration for product videos, ads and explainers, with or without your own footage.', 'Record in a quiet room or closet on your phone and send audio or a finished video.', 'Record a 20-second voiceover over footage of something on your desk or nightstand.', 'brands and video editors', 'voiceover for short-form video', 'Rush jobs on days your voice or breath is low. Build in a longer turnaround.', ['Collect scripts you like the sound of', 'Draft a 3-sentence script'], ['Record one take of a short script', 'Clean up audio in a free app'], ['Record a batch of scripts', 'Make a 60-second voice reel'], true),
+    P('photo', 'Product and lifestyle photography', RELATED, 'Sets of product or lifestyle photos for websites, emails and social.', 'Shoot by a window with your phone, edit in a free app, deliver a folder.', 'Photograph one product you own three ways: close up, in use, on a surface.', 'small product brands', 'product and lifestyle photo sets', 'Large shot lists and location shoots while you are still learning what a shoot costs you.', ['Edit 3 photos you already took', 'Save reference images'], ['Shoot one product at a window', 'Organize a delivery folder'], ['Shoot a 10-photo set', 'Style and shoot several products'], true),
+    P('strategy', 'Content strategy', BROADER, 'Content audits, idea banks and simple monthly content plans for small businesses or creators.', 'Review their pages, write up what to make next, deliver a doc. Mostly asynchronous.', 'Pick one small account you like and write 5 content ideas for them with a reason for each.', 'small businesses and creators', 'content ideas and simple content plans', 'Full social media management. Being on call for someone else\'s accounts is a different, heavier job.', ['Save posts that made you stop scrolling and note why', 'Write 3 hooks'], ['Audit one account on one page', 'Turn 5 ideas into a two-week plan'], ['Build a full month plan', 'Present a plan on a call'], false),
+    P('writing', 'Writing services', BROADER, 'Captions, product descriptions, emails, blog posts or scripts for businesses.', 'Work from a written brief and deliver in a doc, on your own schedule.', 'Rewrite the product description for something you own in two different tones.', 'small businesses', 'clear, human copy', 'Unlimited revisions and same-day turnarounds. Put a revision cap in your offer.', ['Edit something you already wrote', 'Draft 5 headlines'], ['Write one short sample', 'Write an email a small shop could send'], ['Write a 3-piece sample set', 'Draft a long-form article'], false),
+    P('digital', 'Digital products', BROADER, 'Templates, checklists, planners or mini guides built from something you already know how to do.', 'Make it once in free tools and sell it from a simple storefront.', 'Turn one thing people ask you how to do into a one-page checklist.', 'people who have the problem you already solved', 'simple digital tools', 'Building a whole shop before one person has wanted one product. Test with a free version first.', ['Note questions people ask you', 'List 3 things you have figured out the hard way'], ['Draft a one-page checklist', 'Ask 3 people if they would use it'], ['Design and list the product', 'Write the sales page'], false),
+    P('design', 'Design services', BROADER, 'Social graphics, media kits, simple brand kits or presentation design.', 'Design in Canva or your tool of choice and deliver editable files.', 'Design one post or one media kit page for an imaginary brand and label it as a concept.', 'creators and small businesses', 'clean, usable design', 'Full rebrands and open-ended scopes. Sell one defined deliverable.', ['Save designs you love', 'Pick a 3-color palette'], ['Design one concept piece', 'Make a reusable template'], ['Build a 3-piece sample set', 'Take a client project start to finish'], false),
+    P('ai_support', 'AI-assisted business support', BROADER, 'Inbox drafts, research, organizing and workflow setup for busy founders, using AI tools with a human checking the work.', 'Use AI for first drafts, review everything yourself and deliver in the client\'s tools.', 'Take one annoying task in your own life and build a reusable prompt plus checklist for it.', 'solo founders', 'AI-assisted admin and workflow support', 'Anything that needs you available all day, or access to a client\'s money or passwords before you know them.', ['Save prompts that worked', 'List tasks you already do well'], ['Document one workflow', 'Test a prompt on a real example'], ['Set up a small workflow end to end', 'Walk a client through it'], false),
+    P('admin', 'Research and organization services', BROADER, 'List building, research summaries, spreadsheet cleanup and project organization for small teams.', 'Take a clearly defined task, work asynchronously and hand back a tidy file.', 'Research 10 businesses in a niche you like and put them in a clean sheet with one note each.', 'small businesses and creators', 'research and organization support', 'Always-on virtual assistant roles. Sell projects with a start and an end.', ['Tidy one list you already keep', 'Write down how you organize things'], ['Build a 10-row research sample', 'Make a reusable tracker'], ['Complete a full research project', 'Onboard a client'], false),
+    P('teaching', 'Teaching or tutoring', BROADER, 'One-to-one sessions, small workshops or recorded explainers on something you know well.', 'Start with one short lesson, live or recorded, then reuse it.', 'Explain one thing you know in a 1-page guide or a 3-minute voice note.', 'beginners in your topic', 'beginner-friendly lessons', 'A heavy live schedule. Recorded or written lessons can be done once and reused.', ['List questions beginners ask you', 'Outline one lesson'], ['Write or record a 5-minute lesson', 'Make a worksheet'], ['Run a live session', 'Build a short workshop'], false)
+  ];
+  var PATH_BY_ID = {}; PATHS.forEach(function (p) { PATH_BY_ID[p.id] = p; });
+
+  function scorePaths(a) {
+    var rows = PATHS.map(function (p, i) { return { p: p, s: 0, why: [], i: i }; }), by = {};
+    rows.forEach(function (r) { by[r.p.id] = r; });
+    function add(id, pts, reason) { by[id].s += pts; if (reason) by[id].why.push(reason); }
+    var faceless = sig(a, 'faceless') || (has(a, 'styles', 'faceless') && !has(a, 'styles', 'camera'));
+
+    if (has(a, 'styles', 'camera')) add('ugc_camera', 7, 'you like talking on camera');
+    if (has(a, 'styles', 'faceless')) add('ugc_faceless', 7, 'you like faceless content');
+    if (sig(a, 'faceless')) add('ugc_faceless', 4, "you told us you'd rather not show your face");
+    if (has(a, 'styles', 'demo')) { add('ugc_demo', 6, 'you like product demonstrations'); add(faceless ? 'ugc_faceless' : 'ugc_camera', 1); }
+    if (has(a, 'styles', 'voiceover')) { add('voiceover', 6, 'you like doing voiceovers'); add('ugc_faceless', 2, 'voiceover pairs really well with faceless footage'); }
+    if (has(a, 'styles', 'photo')) add('photo', 6, 'you like photography');
+    if (has(a, 'styles', 'writing')) { add('writing', 6, 'you like working in writing'); add('digital', 1); }
+    if (has(a, 'styles', 'bts')) { add('admin', 2, 'you like behind-the-scenes work'); add('ai_support', 2, 'you like behind-the-scenes work'); add('ugc_faceless', 1); }
+    if (has(a, 'styles', 'design')) { add('design', 6, 'you like designing things'); add('digital', 2, 'you like designing things'); }
+    if (has(a, 'styles', 'strategy')) { add('strategy', 5, 'you like research and strategy'); add('admin', 3, 'you like research and strategy'); }
+    if (has(a, 'styles', 'clients')) { add('teaching', 2, 'you like working directly with clients'); add('strategy', 2, 'you like working directly with clients'); add('ai_support', 1); }
+    if (has(a, 'styles', 'solo')) { add('digital', 2, 'you like working independently'); add('writing', 1); add('ugc_faceless', 1); }
+    if (has(a, 'styles', 'open')) { add('ugc_demo', 2, "you're open to experimenting and this is a low-cost experiment"); add('ugc_faceless', 2, "you're open to experimenting"); }
+
+    if (has(a, 'skills', 'beauty') || has(a, 'skills', 'wellness') || has(a, 'skills', 'home')) {
+      ['ugc_camera', 'ugc_faceless', 'ugc_demo'].forEach(function (id) { add(id, 2, 'your interests line up with products brands need content for'); }); add('photo', 1);
+    }
+    if (has(a, 'skills', 'video')) { add('ugc_demo', 2, "you're good with video or photos"); add('ugc_faceless', 2, "you're good with video or photos"); add('ugc_camera', 1); add('photo', 3, "you're good with video or photos"); }
+    if (has(a, 'skills', 'writing')) { add('writing', 5, 'writing and storytelling is a strength'); add('strategy', 1); add('voiceover', 1); add('digital', 1); }
+    if (has(a, 'skills', 'design')) { add('design', 5, 'design or creative work is a strength'); add('digital', 2); }
+    if (has(a, 'skills', 'research')) { add('admin', 5, 'research and organization is a strength'); add('strategy', 2); add('ai_support', 2); }
+    if (has(a, 'skills', 'tech')) { add('ai_support', 6, "you're into technology and AI"); add('digital', 1); }
+    if (has(a, 'skills', 'teaching')) { add('teaching', 6, "you're good at explaining things"); add('digital', 3, "you're good at explaining things"); }
+    if (has(a, 'skills', 'marketing')) { add('strategy', 6, 'marketing and strategy is a strength'); add('writing', 1); }
+    if (has(a, 'skills', 'unsure')) { add('ugc_demo', 2, "you're still exploring and this is easy to test with things you own"); add('ugc_faceless', 1); }
+
+    if (has(a, 'resources', 'phone') && has(a, 'resources', 'products')) { add('ugc_demo', 2, 'you already own a phone and products to film'); add('ugc_faceless', 2, 'you already own a phone and products to film'); add('photo', 1); }
+    if (!has(a, 'resources', 'phone') && (a.resources || []).length) ['ugc_camera', 'ugc_faceless', 'ugc_demo', 'photo'].forEach(function (id) { add(id, -5); });
+    if (has(a, 'resources', 'ai')) add('ai_support', 2, 'you already use AI tools');
+    if (sig(a, 'noai')) add('ai_support', -20);
+    if (sig(a, 'digital')) add('digital', 6, "you told us you're interested in digital products");
+    if (sig(a, 'admin')) { add('admin', 5, 'you told us support work interests you'); add('ai_support', 3); }
+    if (sig(a, 'bed')) { add('writing', 3, 'you can do it while resting'); add('admin', 2, 'you can do it while resting'); add('ugc_camera', -3); add('ugc_demo', -2); add('photo', -2); }
+    if (sig(a, 'nocalls')) { add('teaching', -4); add('strategy', -1); add('writing', 2, 'it can run without calls'); }
+
+    if (a.battery === 'very') { add('teaching', -4); add('ugc_camera', -2); add('writing', 1); add('digital', 1); }
+    if (a.battery === 'bursts') { add('teaching', -2); add('ugc_faceless', 1, 'it breaks into short bursts easily'); }
+    if (has(a, 'blockers', 'anxious')) { add('digital', 1); add('ugc_camera', -1); }
+
+    if (faceless) by.ugc_camera.s = -100;
+    if (!has(a, 'styles', 'camera') && !has(a, 'styles', 'open')) by.ugc_camera.s -= 6;
+
+    rows.sort(function (x, y) { return (y.s - x.s) || (x.i - y.i); });
+    return rows.filter(function (r) { return r.s > -50; });
+  }
+
+  /* --------------------------------------------------------------------- OBSTACLE STEPS */
+  var BLOCKER_PRIORITY = ['chasing', 'alone', 'start', 'notgood', 'overwhelm', 'noportfolio', 'noclients', 'pricing', 'anxious', 'rejection', 'exec', 'energy', 'consistency', 'money'];
+  var BLOCKER_STEPS = {
+    chasing:     ['Put every open deal, due date and unpaid invoice in one list', 'You cannot follow up on what you are holding in your head.', 'Write down only the one payment that bothers you most.'],
+    alone:       ['Write the handoff for one task you repeat every week', 'Once the steps are written, a template, a tool or a person can do part of it.', 'Record a 60-second voice note explaining how you do it.'],
+    start:       ['Ban yourself from researching for one session and make one ugly first draft', 'A bad draft tells you more about fit than another week of tabs.', 'Write one sentence: "I could help ___ by ___."'],
+    notgood:     ['List 5 things people already come to you for', 'Your marketable skill is often the thing that feels too easy to count.', 'Text one friend: "what do you always ask me for help with?"'],
+    overwhelm:   ['Choose ONE source to learn from this month and mute the rest', 'Less input frees up energy for output.', 'Unfollow or mute three accounts that make you feel behind.'],
+    noportfolio: ['Put your best 1-3 samples in one free shareable place', 'A buyer needs one link or folder to look at. A free Canva page or Drive folder counts.', 'Upload a single sample to a folder and name it "My work".'],
+    noclients:   ['Make a list of 10 buyers who already pay for this kind of work', 'People who already buy it are much easier to pitch than people you have to convince it matters.', 'Find 3 instead of 10.'],
+    pricing:     ['Write down your floor price for one deliverable', 'Count time, revisions, recovery and usage. A floor lets you say no without renegotiating with yourself.', 'Only write the number of hours this really takes you, rest included.'],
+    anxious:     ['Write one reusable message and one reusable "let me get back to you"', 'Scripts take the live performance out of talking to brands. You can do almost all of it in writing.', 'Save just this line in your notes: "Thank you! Let me look this over and reply by [day]."'],
+    rejection:   ['Set a "no" goal: send 3 messages expecting no reply', 'When silence is part of the plan, it stops being a verdict on you.', 'Send one. Or draft one and leave it unsent for today.'],
+    exec:        ['Shrink your next task until the first step takes under 2 minutes', 'Starting is the expensive part. "Open the doc and write the title" is a real step.', 'Set out what you need where you will see it and stop there.'],
+    energy:      ['Make a low-battery menu: 3 tasks you can do on a bad day', 'When you decide in advance, a low day does not have to become a lost week.', 'Write one task. Rest counts as the second.'],
+    consistency: ['Pick a minimum version of your week', 'Consistency gets easier when the floor is something you can hit on a bad week.', 'Choose one task for the week and no days attached to it.'],
+    money:       ['List what you can do with only what you own today', 'Your first samples and first pitches can cost $0. Buying gear is not a prerequisite.', 'Open your camera roll or notes and find one thing that is already usable.']
+  };
+
+  /* ------------------------------------------------------------- AI BACK OFFICE ROLES */
+  var ROLES = [
+    { id: 'scout', name: 'Opportunity Scout', for: ['finding'], does: 'Turns your niche and boundaries into a shortlist of businesses worth researching and questions to check for each.', needs: 'Your offer, your niche, who you will not work with.', review: 'Verify every company, contact and opening yourself. AI invents these.', first: 'Ask it for 10 types of businesses that might buy your offer and why.', manual: 'Save every brand or business you notice buying this kind of work in one note.' },
+    { id: 'pitch', name: 'Pitch Partner', for: ['pitches', 'scripts', 'ideas'], does: 'Drafts pitches, scripts and content ideas from your notes so you edit instead of facing a blank page.', needs: 'Two samples of how you talk, your offer and facts that are true about you.', review: 'Every claim, every number and whether it sounds like you. You press send.', first: 'Paste your pitch starter from this roadmap and ask for 3 shorter openings.', manual: 'Keep one swipe file of openings and fill in the blanks each time.' },
+    { id: 'followup', name: 'Follow-Up Assistant', for: ['followup', 'negotiating', 'meetings'], does: 'Drafts check-ins, prep notes and calm replies to "what is your rate?" or "can you do it for less?"', needs: 'The message thread (with private details removed), your floor price and your boundaries.', review: 'Rates, dates and anything that sounds like agreeing to something.', first: 'Ask it to draft a two-line follow-up for one message you sent over a week ago.', manual: 'Set a calendar reminder for day 4 after any pitch and save one follow-up template.' },
+    { id: 'ops', name: 'Operations Manager', for: ['deadlines', 'payments', 'systems', 'organizing'], does: 'Helps you build trackers, checklists and weekly summaries of what is due and what is owed.', needs: 'Your list of projects, due dates and amounts owed. Never bank logins or passwords.', review: 'All dates and money. Check them against the actual contract or invoice.', first: 'Paste in your messy to-do list and ask for it sorted into "this week", "waiting on someone" and "not now".', manual: 'Use the free Creator Business Hub in Notion and do a 10-minute review once a week.' },
+    { id: 'design', name: 'Portfolio Assistant', for: ['design'], does: 'Drafts portfolio and media kit copy, section order and layout ideas for you to drop into Canva.', needs: 'Your samples, your niche and only the stats and clients that are real.', review: 'That nothing is exaggerated or invented, and that links work.', first: 'Ask it for a one-page portfolio outline using only the samples you have today.', manual: 'Start from a free Canva portfolio template and delete every section you cannot fill yet.' }
+  ];
+
+  /* -------------------------------------------------------------- BRAND / CLIENT TYPES */
+  var NICHES = {
+    beauty:   { phrase: 'beauty, skincare and fashion', brands: ['Indie skincare and beauty brands', 'Size-inclusive or specialty fashion shops'], clients: ['Salons, estheticians and boutiques'] },
+    wellness: { phrase: 'wellness and lifestyle', brands: ['Wellness and self-care brands', 'Comfort, sleep and at-home living products'], clients: ['Wellness studios and private practices'] },
+    home:     { phrase: 'home, food and everyday living', brands: ['Home organization and decor brands', 'Pantry, kitchen and easy-meal brands'], clients: ['Local cafes, bakeries and home service businesses'] },
+    video:    { phrase: 'visual content', brands: ['Consumer product brands running short-form video ads'], clients: ['Small agencies that outsource editing or content'] },
+    writing:  { phrase: 'storytelling', brands: ['Brands with a strong founder story'], clients: ['Small shops with weak product descriptions', 'Newsletter and blog owners'] },
+    design:   { phrase: 'creative businesses', brands: ['Indie brands with great products and messy visuals'], clients: ['New creators who need a media kit'] },
+    research: { phrase: 'growing small businesses', brands: ['Brands that publish a lot of educational content'], clients: ['Solo founders drowning in admin'] },
+    tech:     { phrase: 'tech and AI tools', brands: ['Consumer apps and AI tools'], clients: ['Solo founders who want AI help but not the learning curve'] },
+    teaching: { phrase: 'beginner-friendly education', brands: ['Apps and products that need explaining'], clients: ['Community organizations, libraries and online communities'] },
+    marketing:{ phrase: 'small brand marketing', brands: ['DTC brands testing new content angles'], clients: ['Local service businesses with quiet social pages'] }
+  };
+
+  /* -------------------------------------------------------------- RECOMMENDATION RULES */
+  function recommend(a, idRes, path) {
+    var cap = BUDGET_CAP[a.budget], g = stageGroup(a), ugc = path.ugc;
+    if (cap === undefined) cap = 40;
+    var cand = {};
+    function add(id, pts, reason) {
+      if (!cand[id]) cand[id] = { s: 0, why: [] };
+      cand[id].s += pts; if (reason) cand[id].why.push(reason);
+    }
+    if (ugc) {
+      if (g === 'new') add('soft', 6, "you're at the beginning and want the basics in order");
+      if (has(a, 'blockers', 'start') && g !== 'established') add('soft', 3, "you said you don't know where to start");
+      if (has(a, 'blockers', 'notgood') && g === 'new') add('soft', 2, "you're still finding your lane");
+      if (g === 'building') add('booked', 5, "you've made content and the next gap is showing it well");
+      if (has(a, 'blockers', 'noportfolio') && g !== 'established') add('booked', 4, "you said you don't have a portfolio or media kit");
+      if (g !== 'new') {
+        if (has(a, 'blockers', 'noclients')) add('pitch', 6, "you said finding paying clients is the wall");
+        if (has(a, 'blockers', 'anxious')) add('pitch', 3, 'talking to brands makes you anxious, and this is scripted outreach');
+        if (has(a, 'blockers', 'rejection')) add('pitch', 2, "you're scared of rejection, and a system makes it less personal");
+        if (count(a, 'delegate', ['finding', 'pitches', 'followup'])) add('pitch', 2, 'outreach is something you want to feel lighter');
+        if (g === 'earning') add('pitch', 3, "you've landed paid work and need to do it on purpose");
+      }
+      if (g === 'established' || g === 'earning') {
+        add('master', g === 'established' ? 7 : 2, 'you have real experience and this covers retainers, negotiation and contracts');
+        if (has(a, 'blockers', 'pricing')) add('master', 4, 'pricing is one of your live blockers');
+        if (has(a, 'delegate', 'negotiating')) add('master', 2, 'you want negotiating to get easier');
+      }
+    }
+    if (!sig(a, 'noai')) {
+      if (path.id === 'ai_support') add('ai', 5, 'AI-assisted support is your top direction');
+      if (g !== 'new') {
+        if (has(a, 'blockers', 'alone')) add('ai', 6, "you're doing everything yourself");
+        if (has(a, 'blockers', 'chasing')) add('ai', 4, "you're chasing payments and deadlines");
+        if (has(a, 'blockers', 'exec')) add('ai', 2, 'reusable prompts mean fewer blank pages to start from');
+      }
+      var d = count(a, 'delegate', ['pitches', 'followup', 'ideas', 'scripts', 'deadlines', 'systems', 'organizing']);
+      if (d >= 3) add('ai', 3, 'a lot of what you want off your plate can be drafted with AI');
+      if (a.support === 'templates') add('ai', 2, 'you asked for templates and systems');
+    }
+    if (a.support === 'templates' && ugc) { add('booked', 1); add('pitch', 1); add('soft', 1); }
+    if (a.support === 'teach' && ugc) { add('master', 2); add('soft', 1); }
+
+    var kitGap = !has(a, 'resources', 'portfolio'), kitKitGap = !has(a, 'resources', 'mediakit');
+    if (ugc && (a.support === 'dfy' || has(a, 'delegate', 'design')) && (kitGap || kitKitGap)) {
+      var w = a.support === 'dfy' ? 12 : 5, r = a.support === 'dfy' ? "you said you'd rather someone do it for you" : 'you want the portfolio or media kit design off your plate';
+      if (kitGap && kitKitGap) { add('kitsite', w + 2, r + ', and you need both a portfolio and a media kit'); add('kit', w, r + ', and this is the lower-cost place to start'); }
+      else if (kitGap) add('site', w, r + ", and a portfolio is the piece you're missing");
+      else add('kit', w, r + ", and a media kit is the piece you're missing");
+    }
+    var wantsHuman = a.support === 'dfy' || a.support === 'guide' || a.support === 'combo';
+    if (wantsHuman) {
+      add('hour', (a.support === 'guide' ? 7 : 4) + (ugc ? 0 : 3), 'you want help applying this to your actual situation');
+      if (g === 'established' || g === 'earning' || cap >= 800) add('vip', 6 + (g === 'established' ? 3 : 0), 'you want personalized support and you have enough going on to use a deeper session');
+    }
+
+    var ids = Object.keys(cand).filter(function (id) { return CATALOG[id].available && CATALOG[id].price <= cap; });
+    ids.sort(function (x, y) { return (cand[y].s - cand[x].s) || (CATALOG[x].price - CATALOG[y].price); });
+    var primary = ids[0] || null, complement = null;
+    var family = { kit: 'dfy', site: 'dfy', kitsite: 'dfy', hour: 'call', vip: 'call' };
+    if (primary && a.budget !== 'unsure' && a.budget !== 'private') {
+      for (var i = 1; i < ids.length; i++) {
+        var c = ids[i];
+        if (cand[c].s < 5) continue;
+        if (family[c] && family[c] === family[primary]) continue;
+        if (CATALOG[primary].price + CATALOG[c].price > cap) continue;
+        complement = c; break;
+      }
+    }
+    var guides = ['soft', 'booked', 'pitch', 'ai', 'master'].filter(function (id) { return cand[id] && cand[id].s >= 5; });
+    if (guides.length >= 3 && cap >= CATALOG.all.price && ['teach', 'templates', 'combo'].indexOf(a.support) > -1) {
+      primary = 'all'; complement = null;
+      cand.all = { s: 0, why: ['you have three or more separate gaps these guides cover, so the collection costs less than buying them one by one'] };
+    }
+    function card(id) { return { id: id, name: CATALOG[id].name, price: CATALOG[id].price, url: CATALOG[id].url, why: cand[id].why.slice(0, 2).join(', and ') || 'it fits your answers' }; }
+
+    var note;
+    if (a.budget === 'zero') note = "You said $0, so there is nothing to buy here. This roadmap is complete as it is. Start with the free workspace and your Day 1.";
+    else if (!primary && !ugc) note = "Honest answer: your top direction isn't something our paid guides are built for right now, so we're not going to sell you one. Use the free plan and see if the direction fits first.";
+    else if (!primary) note = "Nothing in the shop is a strong enough fit inside your budget for us to tell you to buy it. Your free roadmap comes first.";
+    else if (a.budget === 'unsure' || a.budget === 'private') note = "Totally optional. Do the free week first. If you want more structure afterward, this is the one we'd look at.";
+    else note = "Totally optional. Everything in your roadmap works without buying this.";
+    return { primary: primary ? card(primary) : null, complement: complement ? card(complement) : null, note: note };
+  }
+
+  /* -------------------------------------------------------------------- RESULT BUILDER */
+  function uniq(list) { var out = []; list.forEach(function (x) { if (x && out.indexOf(x) < 0) out.push(x); }); return out; }
+
+  function strengths(a) {
+    var m = { beauty: 'You already pay attention to beauty, skincare or fashion, which gives you an informed eye as a buyer and a creator.', wellness: 'You know the health, wellness or lifestyle space and what feels believable in it.', home: 'You notice how things work in real, everyday life. That is exactly what product content needs.', video: "You're drawn to video or photos, so you can make your own proof.", writing: 'You can tell a story, which carries over to scripts, pitches and captions.', design: 'You have a visual eye, so your work can look put together without hiring anyone.', research: 'You research and organize, which is a sellable skill and makes every pitch better.', tech: "You're comfortable with tech and AI, so you can cut down your own admin early.", teaching: 'You can explain things clearly. That works in content, products and services.', marketing: 'You think about why people buy, which is the part most beginners are missing.' };
+    var out = [];
+    (a.skills || []).forEach(function (k) { if (m[k] && out.length < 3) out.push(m[k]); });
+    if (has(a, 'resources', 'partnerships') || a.stage === 'few') out.push('Someone has already paid for your work. That is evidence, and you get to use it.');
+    else if (has(a, 'resources', 'footage')) out.push('You already have footage or content, so your first sample might exist already.');
+    else if (has(a, 'resources', 'phone') && has(a, 'resources', 'products')) out.push('You have a phone and products at home, which is enough to make a first sample for $0.');
+    if (!out.length) out.push("You showed up to figure this out before spending money on the wrong thing. That's a good business instinct.");
+    return out;
+  }
+
+  function priorities(a, g, path) {
+    var out = [];
+    if (g === 'new') out = ['Test one direction: ' + path.name.toLowerCase().replace(/ugc/g, 'UGC') + '.', 'Make one sample you would be okay showing someone.', 'Show it to one potential buyer before you buy or build anything else.'];
+    else if (g === 'building') out = ['Turn what you have already made into a small portfolio.', 'Write one clear offer with a price floor.', 'Start a short, repeatable outreach habit.'];
+    else if (g === 'earning') out = ['Document what you delivered and what it really cost you in time and energy.', 'Go back to people who already paid you before chasing new ones.', 'Package your best-fitting work so you can sell it again.'];
+    else out = ['Find the clients or offers that cost you the most capacity per dollar.', 'Raise or restructure one rate.', 'Move one recurring task into a system, template or handoff.'];
+    if (a.goal === 'replace' || a.goal === 'k3' || a.goal === 'k10') out.push('Keep your current income sources in place while you test this. Bigger income goals usually take repeat clients and time, and no roadmap can promise a number.');
+    return out;
+  }
+
+  function capacityPlan(a, path, lvl) {
+    var pace = ['Plan for 2-3 small work sessions a week, 5-15 minutes each. More is allowed, never required.', 'Plan for 3-4 sessions a week, 15-30 minutes each, with rest days built in on purpose.', 'Plan for 4-5 sessions a week, 30-60 minutes each, with a hard stop time.'][lvl];
+    var del = [], map = { finding: 'Building lists of potential clients', pitches: 'First drafts of pitches and emails', followup: 'Follow-up reminders and drafts', ideas: 'Brainstorming content ideas', scripts: 'First drafts of scripts', meetings: 'Meeting prep notes', deadlines: 'Deadline tracking', negotiating: 'Drafting negotiation replies for you to approve', payments: 'Payment and invoice tracking', design: 'Portfolio or media kit design', systems: 'Setting up trackers and workflows', organizing: 'Filing and organizing' };
+    (a.delegate || []).forEach(function (k) { if (map[k]) del.push(map[k]); });
+    if (!del.length) del = has(a, 'delegate', 'notready') ? ["Nothing yet, and that's fine. Write down how you do things now so handing off later is easy."] : ['Start by noticing the task you put off three times in a row. That is usually your first delegate.'];
+    var g = stageGroup(a), post = [];
+    if (g === 'new') post = ['A logo, website or LLC', 'New equipment', 'Posting on every platform'];
+    else if (g === 'building') post = ['Perfecting your branding', 'Buying new equipment', 'Growing your follower count before you pitch'];
+    else if (g === 'earning') post = ['Launching a second offer', 'Taking on work below your floor to stay busy'];
+    else post = ['Adding a new platform', 'Launching something new before one existing task is off your plate'];
+    var reduce = [];
+    if (sig(a, 'nocalls') || has(a, 'blockers', 'anxious') || !has(a, 'styles', 'clients')) reduce.push('Meetings: offer "I do my best work async, can we handle this over email?" before agreeing to a call.');
+    else reduce.push('Meetings: keep calls to 15-20 minutes, on one or two set days, and ask for the agenda first.');
+    if (path.ugc) reduce.push(path.id === 'voiceover' ? 'Recording: batch several scripts into one session and bill for retakes beyond one round.' : 'Filming: batch in one setup, keep a B-roll folder you can reuse and cap reshoots in your terms.');
+    else reduce.push('Production: build one template for your most common deliverable and start every project from it.');
+    reduce.push('Admin: give invoices, replies and filing one short block a week.');
+    var bound = [];
+    bound.push(lvl === 0 ? 'Quote turnaround times based on a bad week. If it would take 3 days when you feel okay, promise 10.' : lvl === 1 ? 'Add a buffer of at least a few days to every deadline for the rest days you cannot predict.' : 'Set your working hours and a stop time, then put them in your email auto-reply or contract.');
+    bound.push(lvl === 0 ? 'One client project at a time until you know what one costs you.' : lvl === 1 ? 'Cap yourself at two active client projects while you learn your real pace.' : 'Know your maximum number of active clients before you hit it.');
+    bound.push('A limit on revisions, in writing, before work starts.');
+    if (sig(a, 'burnout') || a.battery === 'steady') bound.push('Protect at least one full day a week with no business tasks at all.');
+    if (sig(a, 'time')) bound.push('Build around your existing responsibilities. Pick the windows you actually have and only promise work that fits in them.');
+    if (sig(a, 'bed')) bound.push('Choose the version of each task you can do from where you are comfortable: voice notes, drafting on your phone, reviewing lying down.');
+    bound.push('You never have to push through symptoms for this to count. A deadline can move. Ask early.');
+    return { pace: pace, low: path.low, mid: path.mid, high: path.high, delegate: del.slice(0, 6), postpone: post, reduce: reduce, boundaries: bound };
+  }
+
+  function roadmap(a, path, g, lvl) {
+    var mins = [['5 min', '10 min', '10-15 min'], ['10 min', '20 min', '30 min'], ['15 min', '30 min', '45 min']][lvl];
+    var S = mins[0], M = mins[1], L = mins[2];
+    var hub = { label: 'Free Creator Business Hub (Notion)', url: CATALOG.hub.url };
+    var canva = { label: 'Canva free plan', url: 'https://www.canva.com/' };
+    function step(task, why, effort, low, res, order) { return { task: task, why: why, effort: effort, low: low, resource: res || null, order: order }; }
+    var bl = BLOCKER_PRIORITY.filter(function (b) { return has(a, 'blockers', b); });
+    var skip = { new: [], building: ['start'], earning: ['start', 'notgood'], established: ['start', 'notgood', 'noportfolio', 'money'] }[g];
+    bl = bl.filter(function (b) { return skip.indexOf(b) < 0; });
+    var covered = { new: [], building: ['noportfolio'], earning: [], established: ['pricing'] }[g];
+    bl = bl.filter(function (b) { return covered.indexOf(b) < 0; });
+    function blockerStep(i, fallback) {
+      var b = bl[i]; if (!b) return fallback;
+      var t = BLOCKER_STEPS[b]; return step(t[0], t[1], S, t[2], null, 'Any time');
+    }
+    var out = [];
+    if (g === 'new') {
+      var useOwned = has(a, 'resources', 'products') && path.ugc;
+      out.push(step(useOwned ? 'Pick 3 products you already own and genuinely use. Circle the one that is easiest to show.' : 'Write one sentence: who you could help and what you could make or do for them.', useOwned ? 'Your first sample should cost $0 and zero trips to the store.' : 'One sentence is enough to test a direction. You are allowed to change it.', S, 'Say it into a voice note.', null, 'Start here'));
+      out.push(step(path.sample, 'This is your first piece of proof for ' + path.name.toLowerCase().replace(/ugc/g, 'UGC') + '.', L, 'Plan it in three bullet points and make it on a better day.', path.id === 'design' ? canva : null, 'After step 1'));
+      out.push(blockerStep(0, step('Find 3 examples of this work done well and write down what each one does', 'You learn the standard fastest by looking at it.', S, 'Save one example and stop.', null, 'Any time')));
+      out.push(step('Put your sample in one free place you can share', 'A folder or a one-page Canva is a real portfolio at this stage.', M, 'Just create the folder and name it.', canva, 'After step 2'));
+      out.push(blockerStep(1, step('List 5 ' + path.client + ' you would genuinely like to work with', 'Outreach is much easier when the list already exists.', M, 'List 2.', null, 'Any time')));
+      out.push(step('Edit your pitch starter from this roadmap and send it to ONE potential buyer', 'One real ask teaches you more than any amount of getting ready.', M, 'Edit it and save it as a draft. Send it when you have the battery.', null, 'After step 4'));
+      out.push(step('Set up one place to track what you made, who you contacted and when to follow up', 'So you never have to reconstruct your business from memory on a low day.', S, 'One note on your phone called "CEO stuff". That counts.', hub, 'Any time'));
+    } else if (g === 'building') {
+      out.push(step('Go through what you have already made and pull your best 3 pieces', 'You may not need to create anything new to start selling.', S, 'Pull one.', null, 'Start here'));
+      out.push(step('Put those pieces on one shareable page with a line on what you offer', 'This turns content into a portfolio a buyer can say yes to.', L, 'A Drive folder with a clear name is enough for today.', canva, 'After step 1'));
+      out.push(blockerStep(0, step(path.sample, 'One sample aimed at paid work fills the gap between content and a service.', M, 'Outline it only.', null, 'Any time')));
+      out.push(step('Write one offer: what it is, what is included and the lowest price you will say yes to', '"I make content" is hard to buy. A defined offer is easy to buy.', M, 'Write only what is included. Price it another day.', null, 'Any time'));
+      out.push(blockerStep(1, step('List 10 ' + path.client + ' that fit what you already make', 'Your existing work tells you who to approach first.', M, 'List 3.', null, 'Any time')));
+      out.push(step('Send your pitch starter to 3 businesses from that list', 'Small, specific outreach is how a hobby becomes income.', M, 'Send one.', null, 'After steps 2 and 4'));
+      out.push(step('Track each pitch with a follow-up date 4 days out', 'A lot of replies come from the follow-up, and a tracker remembers it for you.', S, 'Set one phone reminder.', hub, 'After step 6'));
+    } else if (g === 'earning') {
+      out.push(step('List every paid project so far: who, what, how much and how it felt to deliver', 'Your best next offer is usually hiding in the work you did not hate.', M, 'List only your favorite one.', null, 'Start here'));
+      out.push(step('Message one past client or contact with a specific idea for working together again', 'Someone who already paid you is the shortest path to your next payment.', S, 'Draft it and leave it for a better day.', null, 'After step 1'));
+      out.push(blockerStep(0, step(path.sample, 'A fresh sample aimed at the work you want next moves you toward it.', M, 'Outline it only.', null, 'Any time')));
+      out.push(step('Package your favorite project as a repeatable offer with a floor price and a revision limit', 'Selling the same thing twice costs far less energy than inventing a new scope each time.', L, 'Write the revision limit only.', null, 'After step 1'));
+      out.push(blockerStep(1, step('Update your portfolio so the first thing people see is the work you want more of', 'You get hired for what you show.', M, 'Remove one piece that no longer represents you.', canva, 'Any time')));
+      out.push(step('Pitch that offer to 5 ' + path.client + ' that already pay for this', 'You have proof now. Outreach can be specific.', L, 'Pitch one.', null, 'After step 4'));
+      out.push(step('Set up a pipeline: pitched, talking, booked, delivered, paid', 'Seeing where each deal sits stops things from quietly falling through.', S, 'Make two columns: waiting on them, waiting on me.', hub, 'Any time'));
+    } else {
+      out.push(step('Audit your last 90 days: income by client or offer, next to what each one cost you in time and energy', 'Growth for you starts with knowing what to do less of.', L, 'Name your most draining client and your easiest one.', null, 'Start here'));
+      out.push(step('Restructure one rate or package so your best work pays more per hour of capacity', 'A pricing change can do more than a new client, without adding hours.', M, 'Write the number you wish you charged. Sit with it.', null, 'After step 1'));
+      out.push(blockerStep(0, step('Ask your best-fit client about a retainer or a multi-month package', 'Predictable work is easier on your income and your body.', S, 'Draft the message only.', null, 'After step 1')));
+      out.push(step('Document your most repeated workflow from first message to final payment', 'This becomes your template, your AI instructions or your handoff to a person.', L, 'Talk it into a voice note.', hub, 'Any time'));
+      out.push(blockerStep(1, step('Review your terms: deposit, revision cap, usage, late payment and turnaround', 'Terms decide how much of the job happens in your recovery time.', M, 'Check just one: do you take a deposit?', null, 'Any time')));
+      out.push(step('Move one task off your plate using a template, an AI draft or a person', 'One task gone for good is worth more than a motivated week.', M, 'Pick the task and stop there.', null, 'After step 4'));
+      out.push(step('Decide what you are saying no to next quarter and write the reply you will send', 'A pre-written no protects your capacity when the offer arrives on a bad day.', S, 'Write one sentence you can paste.', null, 'Any time'));
+    }
+    return out;
+  }
+
+  function positioning(a, path, g, niches) {
+    var n = niches.length ? NICHES[niches[0]].phrase : '[your niche]';
+    var offer = path.noun;
+    if (g === 'new') return "I'm building a business creating " + offer + ' for ' + path.client + ' in ' + n + '. I bring [one true thing about your perspective or experience], and I want to help them [the result they care about].';
+    if (g === 'building') return 'I create ' + offer + ' for ' + path.client + ' in ' + n + '. I already make [the kind of content or work you actually make], and I turn that into work that helps them [the result they care about].';
+    if (g === 'earning') return 'I help ' + path.client + ' in ' + n + ' with ' + offer + '. My paid work so far includes [a real project you completed], and I am best for clients who want [how you like to work].';
+    return 'I partner with ' + path.client + ' in ' + n + ' on ' + offer + '. I am known for [something clients have actually said about you], and I work best with teams that need [your best-fit problem].';
+  }
+
+  function pitchStarter(a, path, g, niches) {
+    var n = niches.length ? NICHES[niches[0]].phrase : '[your niche]';
+    var who = path.client, p1, p2, p3;
+    if (path.ugc) {
+      p1 = 'Hi [name]! I came across [brand] and [the specific post, product or detail that caught your attention]. [One honest sentence on why it stood out to you.]';
+      p2 = (g === 'new' ? "I'm starting to create " : 'I create ') + path.noun + ' around ' + n + ', and I could see a short video or set built around [one specific idea for them].' + (g === 'earning' || g === 'established' ? ' [Add one real result or project, only if you have it.]' : '');
+      p3 = 'Are you working with creators on paid content right now? If so, I can send over one concept for you to look at. If not, no worries at all!';
+    } else if (path.id === 'digital') {
+      p1 = 'Hi [name]! I saw you mention [the problem they actually described].';
+      p2 = "I put together [your checklist or template] for exactly that. It's simple, and it helps with [one specific outcome].";
+      p3 = 'Want me to send it over so you can tell me if it is useful?';
+    } else if (path.id === 'teaching') {
+      p1 = 'Hi [name]! I noticed your [community, class or page] helps people with [their topic].';
+      p2 = (g === 'new' ? "I'm starting to offer " : 'I offer ') + 'beginner-friendly lessons on [your topic]. I have a short one on [specific lesson] that could fit your people.';
+      p3 = 'Would it help if I sent you a one-page outline to look at?';
+    } else {
+      p1 = 'Hi [name]! I was looking at [business] and noticed [one specific, true observation about their work].';
+      p2 = (g === 'new' ? "I'm starting to take on a few projects in " : 'I help ' + who + ' with ') + path.noun + '. For you, I could see [one small, defined project] being useful.';
+      p3 = 'Is that something you hand off right now? I can send a short sample first, no commitment.';
+    }
+    return { personalize: p1, position: p2, invite: p3 };
+  }
+
+  function opportunities(a, path, niches) {
+    var out = [], src = niches.length ? niches.slice(0, 3) : ['video'];
+    src.forEach(function (k) {
+      var list = path.ugc ? NICHES[k].brands : NICHES[k].clients;
+      list.forEach(function (t) {
+        if (out.length < 4) out.push({ type: t, why: path.ugc ? 'They sell things that need to be shown in use, and ' + path.name.toLowerCase().replace(/ugc/g, 'UGC') + ' does that.' : 'They often need ' + path.noun + ' and may not have anyone in-house for it.' });
+      });
+    });
+    if (sig(a, 'plussize')) out.unshift({ type: 'Size-inclusive brands', why: 'You told us size-inclusive work matters to you, and these brands need people who actually get it.' });
+    if (sig(a, 'pets') && path.ugc) out.unshift({ type: 'Pet product brands', why: 'You mentioned pets. They are very bookable co-stars, and a lot of this can be filmed faceless.' });
+    return out.slice(0, 4);
+  }
+
+  function aiPlan(a) {
+    var d = a.delegate || [], picked = [];
+    ROLES.forEach(function (r) {
+      var n = 0; r.for.forEach(function (k) { if (d.indexOf(k) > -1) n++; });
+      if (n) picked.push({ n: n, r: r });
+    });
+    picked.sort(function (x, y) { return y.n - x.n; });
+    var roles = picked.slice(0, stageGroup(a) === 'new' ? 1 : 2).map(function (x) { return { name: x.r.name, does: x.r.does, needs: x.r.needs, review: x.r.review, first: x.r.first, manual: x.r.manual }; });
+    var intro;
+    if (roles.length) intro = sig(a, 'noai') ? "You told us you'd rather not rely on AI, so use the manual version of each one. It works." : 'Based on what you want off your plate. Nothing here is set up or automated for you yet. These are roles you can try, with a no-AI version of each.';
+    else if (has(a, 'delegate', 'notready')) intro = "You said you're not ready to delegate yet, so we're not going to give you a robot staff. When you are, start with whichever task you put off most.";
+    else intro = "You don't need an AI employee yet. Do your first week, and notice which task you avoid. That's your first hire.";
+    return { intro: intro, roles: roles };
+  }
+
+  function build(a) {
+    var g = stageGroup(a), lvl = capacityLevel(a);
+    var id = scoreIdentities(a), ranked = scorePaths(a), top = ranked[0];
+    var niches = (a.skills || []).filter(function (k) { return NICHES[k]; });
+    var content = ['beauty', 'wellness', 'home'];
+    niches.sort(function (x, y) { return (content.indexOf(y) > -1) - (content.indexOf(x) > -1); });
+    var path = top.p;
+    var alts = ranked.slice(1).filter(function (r) { return r.s > 0; }).slice(0, 2).map(function (r) {
+      return { name: r.p.name, teach: r.p.teach, offer: r.p.offer, why: uniq(r.why).slice(0, 2).join(', and ') };
+    });
+    var accommodate = [];
+    accommodate.push(['Because your battery is on the smaller side, keep every task breakable and every deadline long.', 'Because your energy moves around, batch on good days and keep a small task ready for the others.', 'Because you have steadier hours, give this set working blocks and a stop time so it does not expand into everything.'][lvl]);
+    if (sig(a, 'faceless') || (has(a, 'styles', 'faceless') && !has(a, 'styles', 'camera'))) accommodate.push('Your face stays out of it unless you decide otherwise.');
+    if (sig(a, 'nocalls') || has(a, 'blockers', 'anxious')) accommodate.push('Client communication can happen mostly in writing, with saved replies.');
+    if (has(a, 'styles', 'solo')) accommodate.push('It can be run solo. You do not need a team or an audience to start.');
+    if (has(a, 'styles', 'clients')) accommodate.push('There is room for direct client relationships, which you said you enjoy.');
+    var heard = (a.signals || []).map(function (s) { return SIGNALS[s].label; });
+    return {
+      version: VERSION,
+      identity: { id: id.primary, name: IDENTITIES[id.primary].name, tag: IDENTITIES[id.primary].tag, desc: IDENTITIES[id.primary].desc,
+        because: uniq(id.reasons).slice(0, 4),
+        secondary: id.secondary ? { name: IDENTITIES[id.secondary].name, because: uniq(id.secondaryReasons).slice(0, 2) } : null },
+      heard: heard,
+      strengths: strengths(a),
+      priorities: priorities(a, g, path),
+      business: { primary: { name: path.name, teach: path.teach, offer: path.offer, deliver: path.deliver, avoid: path.avoid,
+          why: uniq(top.why).slice(0, 3).join(', and ') || 'it is a low-cost direction you can test this week', accommodate: accommodate }, alternatives: alts },
+      capacity: capacityPlan(a, path, lvl),
+      roadmap: roadmap(a, path, g, lvl),
+      positioning: positioning(a, path, g, niches),
+      pitch: pitchStarter(a, path, g, niches),
+      opportunities: opportunities(a, path, niches),
+      ai: aiPlan(a),
+      next: { free: { name: CATALOG.hub.name, url: CATALOG.hub.url, why: 'One free place for your ideas, pitches, deadlines and payments, whatever direction you pick.' }, paid: recommend(a, id, path) },
+      meta: { stage: g, capacity: lvl, path: path.id }
+    };
+  }
+
+  /* ------------------------ PAYLOAD: only option codes + signal ids ever leave the device */
+  var CODED = QUESTIONS.filter(function (q) { return q.type !== 'text'; });
+  function toPayload(a) {
+    var p = {};
+    CODED.forEach(function (q) { p[q.key] = q.type === 'single' ? (a[q.key] || '') : q.options.map(function (x) { return x.id; }).filter(function (id) { return has(a, q.key, id); }); });
+    p.signals = SIGNAL_IDS.filter(function (id) { return sig(a, id); });
+    return p;
+  }
+  function fromPayload(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('payload');
+    var keys = CODED.map(function (q) { return q.key; }).concat(['signals']);
+    Object.keys(raw).forEach(function (k) { if (keys.indexOf(k) < 0) throw new Error('unknown field'); });
+    var a = {};
+    CODED.forEach(function (q) {
+      var ids = q.options.map(function (x) { return x.id; }), v = raw[q.key];
+      if (q.type === 'single') { if (typeof v !== 'string' || ids.indexOf(v) < 0) throw new Error(q.key); a[q.key] = v; }
+      else {
+        if (!Array.isArray(v) || !v.length || v.length > ids.length) throw new Error(q.key);
+        v.forEach(function (x, i) { if (typeof x !== 'string' || ids.indexOf(x) < 0 || v.indexOf(x) !== i) throw new Error(q.key); });
+        a[q.key] = ids.filter(function (x) { return v.indexOf(x) > -1; });
+      }
+    });
+    var s = raw.signals;
+    if (!Array.isArray(s) || s.length > SIGNAL_IDS.length) throw new Error('signals');
+    s.forEach(function (x) { if (SIGNAL_IDS.indexOf(x) < 0) throw new Error('signals'); });
+    a.signals = SIGNAL_IDS.filter(function (x) { return s.indexOf(x) > -1; });
+    return a;
+  }
+
+  /* -------------------------------------- RENDERER: same HTML for the page and the email */
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function money(n) { return n ? '$' + n : 'Free'; }
+
+  function sections(r) {
+    function ul(items) { return '<ul>' + items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+    function link(url, label) { return '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>'; }
+    var S = [], h, i = r.identity, b = r.business.primary, c = r.capacity;
+    h = '<p class="tag">' + esc(i.tag) + '</p><p>' + esc(i.desc) + '</p><h4>Why this fits you</h4>' + ul(i.because);
+    if (i.secondary) h += '<p class="soft"><strong>With some ' + esc(i.secondary.name) + ' energy</strong>, because ' + esc(i.secondary.because.join(' and ')) + '. These aren\'t boxes. You can be both.</p>';
+    if (r.heard.length) h += '<h4>And from what you wrote</h4><p>We heard that ' + esc(r.heard.join('; ')) + '. That shaped this roadmap.</p>';
+    h += '<h4>Your strengths</h4>' + ul(r.strengths) + '<h4>Your priorities right now</h4>' + ul(r.priorities);
+    S.push({ id: 'era', title: 'Meet your CEO era', html: h });
+
+    h = '<div class="card main"><span class="label">' + esc(b.teach) + '</span><h4>' + esc(b.name) + '</h4><p><strong>Why it suits you:</strong> because ' + esc(b.why) + '.</p><p><strong>What you would offer:</strong> ' + esc(b.offer) + '</p><p><strong>How you would deliver it:</strong> ' + esc(b.deliver) + '</p><p><strong>How it works with your life:</strong></p>' + ul(b.accommodate) + '<p><strong>Don\'t overcommit to:</strong> ' + esc(b.avoid) + '</p></div>';
+    if (r.business.alternatives.length) {
+      h += '<h4>Also worth a look</h4>';
+      r.business.alternatives.forEach(function (x) { h += '<div class="card"><span class="label">' + esc(x.teach) + '</span><h4>' + esc(x.name) + '</h4><p>' + esc(x.offer) + '</p>' + (x.why ? '<p class="soft">Because ' + esc(x.why) + '.</p>' : '') + '</div>'; });
+    }
+    S.push({ id: 'business', title: 'Your business, your way', html: h });
+
+    h = '<p><strong>' + esc(c.pace) + '</strong></p><h4>Low-energy tasks</h4>' + ul(c.low) + '<h4>Moderate-energy tasks</h4>' + ul(c.mid) + '<h4>Higher-energy tasks</h4>' + ul(c.high) + '<h4>Could be delegated</h4>' + ul(c.delegate) + '<h4>Can wait</h4>' + ul(c.postpone) + '<h4>Make it cost you less</h4>' + ul(c.reduce) + '<h4>Your boundaries</h4>' + ul(c.boundaries);
+    S.push({ id: 'capacity', title: 'Your capacity-first business plan', html: h });
+
+    h = '<p>A flexible first week. Take seven days or seven weeks. If a step says "Any time", do it whenever.</p>';
+    r.roadmap.forEach(function (s, n) {
+      h += '<div class="card step"><span class="label">Step ' + (n + 1) + ' &middot; about ' + esc(s.effort) + ' &middot; ' + esc(s.order) + '</span><h4>' + esc(s.task) + '</h4><p><strong>Why:</strong> ' + esc(s.why) + '</p><p><strong>Low battery version:</strong> ' + esc(s.low) + '</p>' + (s.resource ? '<p>' + link(s.resource.url, s.resource.label) + '</p>' : '') + '</div>';
+    });
+    S.push({ id: 'roadmap', title: 'Your personalized 7-day roadmap', html: h });
+
+    S.push({ id: 'positioning', title: 'Your positioning statement', editable: r.positioning, html: '<p class="soft">Fill in the [brackets] with things that are true. Never claim clients or results you don\'t have.</p><blockquote>' + esc(r.positioning) + '</blockquote>' });
+
+    var full = r.pitch.personalize + '\n\n' + r.pitch.position + '\n\n' + r.pitch.invite;
+    S.push({ id: 'pitch', title: 'Your first pitch starter', editable: full, html: '<p class="soft">Three moves: Personalize, Position, Invite. Swap the [brackets], make it sound like you, and leave links out of the first message.</p><h4>1. Personalize</h4><blockquote>' + esc(r.pitch.personalize) + '</blockquote><h4>2. Position</h4><blockquote>' + esc(r.pitch.position) + '</blockquote><h4>3. Invite</h4><blockquote>' + esc(r.pitch.invite) + '</blockquote>' });
+
+    h = '<p class="soft">These are types of opportunities to research. They are not verified openings, and we don\'t know their budgets.</p>';
+    r.opportunities.forEach(function (x) { h += '<div class="card"><h4>' + esc(x.type) + '</h4><p>' + esc(x.why) + '</p></div>'; });
+    S.push({ id: 'opportunities', title: 'Brands and opportunities to explore', html: h });
+
+    h = '<p>' + esc(r.ai.intro) + '</p>';
+    r.ai.roles.forEach(function (x) { h += '<div class="card"><h4>' + esc(x.name) + '</h4><p><strong>What it would do:</strong> ' + esc(x.does) + '</p><p><strong>What it needs from you:</strong> ' + esc(x.needs) + '</p><p><strong>What you review:</strong> ' + esc(x.review) + '</p><p><strong>Easy first task:</strong> ' + esc(x.first) + '</p><p><strong>No-AI version:</strong> ' + esc(x.manual) + '</p></div>'; });
+    S.push({ id: 'ai', title: 'Your AI back office starter plan', html: h });
+
+    var nx = r.next;
+    h = '<div class="card main"><span class="label">Free</span><h4>' + esc(nx.free.name) + '</h4><p>' + esc(nx.free.why) + '</p><p>' + link(nx.free.url, 'Get it free (choose $0 at checkout)') + '</p></div>';
+    h += '<p>' + esc(nx.paid.note) + '</p>';
+    if (nx.paid.primary) h += '<div class="card"><span class="label">If you want more support &middot; optional</span><h4>' + esc(nx.paid.primary.name) + ' &middot; ' + money(nx.paid.primary.price) + '</h4><p>Why this one: ' + esc(nx.paid.primary.why) + '.</p><p>' + link(nx.paid.primary.url, 'See the details') + '</p></div>';
+    if (nx.paid.complement) h += '<div class="card"><span class="label">Pairs well with it &middot; optional</span><h4>' + esc(nx.paid.complement.name) + ' &middot; ' + money(nx.paid.complement.price) + '</h4><p>Why: ' + esc(nx.paid.complement.why) + '.</p><p>' + link(nx.paid.complement.url, 'See the details') + '</p></div>';
+    h += '<p class="soft">Income goals are aspirations. Nothing here is a promise of income. If you receive disability or income-based benefits, check how earned income could affect them before you take paid work.</p>';
+    S.splice(1, 0, { id: 'next', title: 'Recommended for you \u2728', html: h });
+
+    h = '<p>If you read all that and thought "girl, can you just do it for me?" Yes. Totally optional, your roadmap works without any of it.</p>';
+    ['kit', 'site', 'kitsite'].forEach(function (k) { var x = CATALOG[k]; h += '<div class="card"><span class="label">Done for you</span><h4>' + esc(x.name) + ' &middot; ' + money(x.price) + '</h4><p>' + link(x.url, 'See the details') + '</p></div>'; });
+    var mk = CATALOG.makeover;
+    h += '<div class="card main"><span class="label">' + (mk.available ? 'The full experience' : 'Coming soon') + '</span><h4>' + esc(mk.name) + ' &middot; ' + money(mk.price) + '</h4>' + ul(['VIP strategy session', 'Canva portfolio and media kit', 'Notion workspace', 'AI assistant configuration', 'Personalized pitching strategy', 'Recorded walkthrough', 'Two asynchronous check-ins', '30 days of defined email support']) + '<p>' + (mk.available ? link(mk.url, 'Book your Makeover') : link('mailto:thekrissbeauty@gmail.com?subject=CEO%20Business%20Makeover%20waitlist', 'Email me to get first dibs')) + '</p></div>';
+    S.push({ id: 'services', title: 'Want me to do it for you?', html: h });
+    return S;
+  }
+
+  function emailHtml(r) {
+    var css = { '<h4>': '<h4 style="font:600 17px Georgia,serif;color:#621d38;margin:18px 0 6px">', '<p class="tag">': '<p style="font:italic 19px Georgia,serif;color:#621d38;margin:0 0 10px">', '<p class="soft">': '<p style="color:#6b5a5e;margin:10px 0">', '<div class="card main">': '<div style="background:#fbeef0;border:1px solid #e3b9c1;border-radius:8px;padding:6px 16px;margin:12px 0">', '<div class="card step">': '<div style="background:#fffaf3;border:1px solid #e2d2c6;border-radius:8px;padding:6px 16px;margin:12px 0">', '<div class="card">': '<div style="background:#fffaf3;border:1px solid #e2d2c6;border-radius:8px;padding:6px 16px;margin:12px 0">', '<span class="label">': '<span style="display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#344b36;margin-top:8px">', '<blockquote>': '<blockquote style="margin:6px 0;padding:10px 14px;background:#fffaf3;border-left:3px solid #621d38">' };
+    var body = sections(r).map(function (s) { if (s.id === 'next' || s.id === 'services') return '<div style="background:#c91f78;color:#ffffff;border-radius:14px;padding:18px 16px;margin:28px 0"><h2 style="font:600 24px Georgia,serif;color:#ffffff;margin:0 0 10px">' + esc(s.title) + '</h2>' + s.html.split('<div class="card').join('<div style="color:#211c1d"><div class="card').split('</a></p></div>').join('</a></p></div></div>').split('<p class="soft">').join('<p style="color:#ffffff;margin:10px 0">') + '</div>'; return '<h2 style="font:600 24px Georgia,serif;color:#621d38;margin:34px 0 10px;border-top:1px solid #e2d2c6;padding-top:22px">' + esc(s.title) + '</h2>' + s.html; }).join('');
+    Object.keys(css).forEach(function (k) { body = body.split(k).join(css[k]); });
+    return '<div style="background:#fff6e9;padding:18px 8px"><div style="max-width:600px;margin:auto;background:#fffdf9;padding:22px;border-radius:12px;font:15px/1.6 Arial,sans-serif;color:#211c1d"><div style="font-size:11px;letter-spacing:.2em;color:#344b36">CHRONICALLY PAID</div><h1 style="font:600 30px Georgia,serif;color:#621d38;margin:8px 0 4px">You\'re in your ' + esc(r.identity.name.replace(/^The /, '')) + ' era.</h1>' + body + '<p style="margin-top:28px">Kriss | Chronically Paid</p></div></div>';
+  }
+  function plainText(r) {
+    var html = sections(r).map(function (s) { return '\n\n== ' + s.title.toUpperCase() + ' ==\n' + s.html; }).join('');
+    var t = html.replace(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g, '$2: $1').replace(/<li>/g, '\n- ').replace(/<h4>/g, '\n\n').replace(/<\/(p|h4|div|ul|blockquote)>/g, '\n').replace(/<span class="label">/g, '\n').replace(/<\/span>/g, '\n').replace(/<[^>]+>/g, '');
+    t = t.replace(/&middot;/g, '|').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\n{3,}/g, '\n\n');
+    return "YOUR CEO ERA: " + r.identity.name.toUpperCase() + t + '\n\nKriss | Chronically Paid';
+  }
+
+  return { VERSION: VERSION, QUESTIONS: QUESTIONS, SIGNALS: SIGNALS, IDENTITIES: IDENTITIES, CATALOG: CATALOG, BUDGET_CAP: BUDGET_CAP, PATHS: PATHS,
+    detectSignals: detectSignals, build: build, sections: sections, emailHtml: emailHtml, plainText: plainText, toPayload: toPayload, fromPayload: fromPayload };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = CPEngine;
+
+</script>
+<script>
+/* ---- Email integration layer. The only code that talks to the backend. ---- */
+var CP_CONFIG = {"emailEndpoint": "https://script.google.com/macros/s/AKfycbxb3FlowZWt-2VxUM2ZB0ZzAFK8PJZO97ZxHdhUenH8LU9HEuEfSx_f5OMa3OM62DxStw/exec", "notConnectedMessage": "Email is not available right now. Nothing was sent."};
+var CPEmail = {
+  connected: function () { return !!CP_CONFIG.emailEndpoint; },
+  send: function (req) {
+    var body = new URLSearchParams();
+    body.set('request', 'roadmap2');
+    body.set('email', req.email);
+    body.set('opt', req.marketing ? 'yes' : 'no');
+    body.set('website', req.honeypot || '');
+    body.set('rid', req.rid);
+    body.set('data', JSON.stringify(req.payload));
+    var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 25000);
+    return fetch(CP_CONFIG.emailEndpoint, { method: 'POST', body: body, signal: ctl.signal })
+      .then(function (r) { return r.text(); })
+      .then(function (txt) {
+        var j; try { j = JSON.parse(txt); } catch (e) { return { state: 'unknown' }; }
+        if (j && j.ok === true) return { state: 'sent' };
+        if (j && j.ok === false) return { state: 'refused', code: String(j.code || '') };
+        return { state: 'unknown' };
+      })
+      .catch(function () { return { state: 'unknown' }; })
+      .finally(function () { clearTimeout(t); });
+  }
+};
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = CPEngine, Q = E.QUESTIONS, app = document.getElementById('app'), restartBtn = document.getElementById('restart');
+  var KEY = 'cp_ceo_era_v2';
+  function fresh() { return { screen: 'welcome', i: 0, answers: {}, notes: {}, others: {}, story: '', save: false, fromReview: false, edits: {}, unlocked: false, mail: '' }; }
+  var S = fresh(), saved = null;
+  try { var raw = localStorage.getItem(KEY); if (raw) { saved = JSON.parse(raw); if (!saved || typeof saved.answers !== 'object') saved = null; } } catch (e) {}
+
+  function persist() { if (!S.save) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function forget() { try { localStorage.removeItem(KEY); } catch (e) {} }
+  function h(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    for (var k in (attrs || {})) {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'html') n.innerHTML = attrs[k];
+      else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), attrs[k]);
+      else if (attrs[k] !== false && attrs[k] != null) n.setAttribute(k, attrs[k] === true ? '' : attrs[k]);
+    }
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function go(screen, i) { S.screen = screen; if (i != null) S.i = i; persist(); render(); }
+  function show(node, focusSel) {
+    app.innerHTML = ''; app.appendChild(node);
+    restartBtn.hidden = S.screen === 'welcome';
+    var f = node.querySelector(focusSel || 'h1,h2');
+    if (f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
+    window.scrollTo(0, 0);
+  }
+  restartBtn.addEventListener('click', function () {
+    if (!restartBtn.dataset.armed) {
+      restartBtn.dataset.armed = '1'; restartBtn.textContent = 'Tap again to clear my answers';
+      setTimeout(function () { delete restartBtn.dataset.armed; restartBtn.textContent = 'Start over'; }, 4000);
+      return;
+    }
+    delete restartBtn.dataset.armed; restartBtn.textContent = 'Start over';
+    forget(); saved = null; S = fresh(); render();
+  });
+
+  function welcome() {
+    var box = h('div', { class: 'screen', html:
+      '<span class="eyebrow">Free business assessment</span>' +
+      '<h1>Girl, let\'s figure out your CEO era.</h1>' +
+      '<p>Maybe you\'re starting from scratch. Maybe you\'ve already built a business but you\'re exhausted from trying to keep up with it. Maybe you know you\'re capable of making money on your own terms, but you have absolutely no idea where TF to start.</p>' +
+      '<p><strong>That\'s what we\'re here to figure out.</strong></p>' +
+      '<p>Answer a few questions about your ambitions, your skills, your circumstances and the kind of business you actually want to build. We\'ll put together a personalized CEO roadmap that works with your life, not against it.</p>' +
+      '<p>No pressure. No hustle-culture nonsense. No requirement to purchase anything.</p>' +
+      '<div class="paper"><strong>What you\'ll get, free:</strong><ul><li>Your CEO era and why it fits</li><li>Business directions that match how you like to work</li><li>A capacity-first business plan</li><li>A flexible 7-day roadmap</li><li>A positioning statement and first pitch starter</li><li>Opportunities to explore and an AI back office starter plan</li></ul></div>' +
+      '<p class="muted">11 questions, about 5 minutes. Take longer if you want. It is free, we email your results to you at the end, and what you type in the open text boxes stays in your browser.</p>'
+    });
+    var row = h('div', { class: 'tools' });
+    if (saved) {
+      row.appendChild(h('button', { text: saved.screen === 'results' ? 'See my saved roadmap' : 'Pick up where I left off', onclick: function () { S = Object.assign(fresh(), saved); render(); } }));
+      row.appendChild(h('button', { class: 'ghost', text: 'Clear saved progress', onclick: function () { forget(); saved = null; render(); } }));
+    } else {
+      row.appendChild(h('button', { text: 'Find My CEO Era', onclick: function () { go('q', 0); } }));
+    }
+    box.appendChild(row); show(box);
+  }
+
+  function question() {
+    var q = Q[S.i], box = h('div', { class: 'screen' });
+    var pct = Math.round((S.i + 1) / Q.length * 100);
+    box.appendChild(h('div', { class: 'progress', html: '<span>Question ' + (S.i + 1) + ' of ' + Q.length + '</span><span class="track" role="progressbar" aria-label="Assessment progress" aria-valuemin="1" aria-valuemax="' + Q.length + '" aria-valuenow="' + (S.i + 1) + '"><i style="width:' + pct + '%"></i></span>' }));
+    var err = h('p', { class: 'err', role: 'alert', id: 'err' });
+    var fs = h('fieldset', { 'aria-describedby': 'err' });
+    fs.appendChild(h('legend', {}, [h('h2', { text: q.title })]));
+    if (q.hint) fs.appendChild(h('p', { class: 'hint', text: q.hint }));
+    var otherWrap = null;
+    if (q.type === 'text') {
+      var ta = h('textarea', { class: 'big', maxlength: '2000', placeholder: 'e.g. I work best from bed, I never want to be on camera, I have two kids...', 'aria-label': q.title });
+      ta.value = S.story; ta.addEventListener('input', function () { S.story = ta.value; persist(); });
+      fs.appendChild(h('label', { class: 'field', text: 'Optional. This stays in your browser and helps shape your roadmap.' }, [ta]));
+    } else {
+      var list = h('div', { class: 'opts' }), inputs = [];
+      q.options.forEach(function (op) {
+        var multi = q.type === 'multi', cur = S.answers[q.key];
+        var inp = h('input', { type: multi ? 'checkbox' : 'radio', name: q.key, value: op.id });
+        inp.checked = multi ? (cur || []).indexOf(op.id) > -1 : cur === op.id;
+        inp.addEventListener('change', function () {
+          if (multi) {
+            var ex = q.exclusive || [];
+            if (inp.checked) inputs.forEach(function (x) { if (x !== inp && (ex.indexOf(op.id) > -1 || ex.indexOf(x.value) > -1)) x.checked = false; });
+            S.answers[q.key] = inputs.filter(function (x) { return x.checked; }).map(function (x) { return x.value; });
+          } else S.answers[q.key] = op.id;
+          err.textContent = ''; syncOther(); persist();
+        });
+        inputs.push(inp);
+        list.appendChild(h('label', { class: 'opt' }, [inp, h('span', { text: op.label })]));
+      });
+      fs.appendChild(list);
+      if (q.other) {
+        var oi = h('input', { type: 'text', maxlength: '300' });
+        oi.value = S.others[q.key] || '';
+        oi.addEventListener('input', function () { S.others[q.key] = oi.value; persist(); });
+        otherWrap = h('label', { class: 'field', text: 'Let me explain (optional)' }, [oi]);
+        fs.appendChild(otherWrap);
+      }
+      if (q.note) {
+        var nt = h('textarea', { maxlength: '1000' });
+        nt.value = S.notes[q.key] || '';
+        nt.addEventListener('input', function () { S.notes[q.key] = nt.value; persist(); });
+        fs.appendChild(h('label', { class: 'field', text: q.note + (q.key === 'goal' ? '' : ' (optional)') }, [nt]));
+      }
+    }
+    function syncOther() {
+      if (!otherWrap) return;
+      var v = S.answers[q.key];
+      otherWrap.hidden = !(q.type === 'multi' ? (v || []).indexOf(q.other) > -1 : v === q.other);
+    }
+    syncOther();
+    box.appendChild(fs); box.appendChild(err);
+    var nav = h('div', { class: 'nav' });
+    nav.appendChild(h('button', { class: 'ghost', text: 'Back', onclick: function () {
+      if (S.fromReview) { S.fromReview = false; return go('review'); }
+      S.i ? go('q', S.i - 1) : go('welcome');
+    } }));
+    var label = S.fromReview ? 'Save and review' : (q.optional ? (S.story.trim() ? 'Continue' : 'Skip and review') : 'Continue');
+    var next = h('button', { text: label, onclick: function () {
+      if (q.type !== 'text') {
+        var v = S.answers[q.key];
+        if (!v || (q.type === 'multi' && !v.length)) {
+          err.textContent = q.type === 'multi' ? 'Pick at least one so we can personalize this. There are no wrong answers.' : 'Pick the one that feels closest so we can personalize this.';
+          var first = box.querySelector('input'); if (first) first.focus();
+          return;
+        }
+      }
+      if (S.fromReview || S.i === Q.length - 1) { S.fromReview = false; return go('review'); }
+      go('q', S.i + 1);
+    } });
+    if (q.optional && !S.fromReview) box.addEventListener('input', function () { next.textContent = S.story.trim() ? 'Continue' : 'Skip and review'; });
+    nav.appendChild(next); box.appendChild(nav);
+    box.appendChild(savebar());
+    show(box);
+  }
+
+  function savebar() {
+    var c = h('input', { type: 'checkbox' }); c.checked = S.save;
+    c.addEventListener('change', function () { S.save = c.checked; if (S.save) persist(); else { forget(); saved = null; } });
+    return h('div', { class: 'savebar' }, [h('label', {}, [c, h('span', { html: '<strong>Save my progress on this device.</strong> Low battery? Stop whenever. Your answers are stored only in this browser until you clear them, so skip this on a shared device.' })])]);
+  }
+
+  function review() {
+    var box = h('div', { class: 'screen', html: '<span class="eyebrow">Almost there</span><h2>Does this all sound like you?</h2><p class="hint">Change anything you want. Nothing is locked in.</p>' });
+    var list = h('div', { class: 'review' });
+    Q.forEach(function (q, i) {
+      var txt;
+      if (q.type === 'text') txt = S.story.trim() || 'Skipped';
+      else {
+        var v = [].concat(S.answers[q.key] || []);
+        txt = q.options.filter(function (o) { return v.indexOf(o.id) > -1; }).map(function (o) { return o.id === q.other && S.others[q.key] ? o.label + ' (' + S.others[q.key] + ')' : o.label; }).join(' / ') || 'Not answered yet';
+        if (q.note && S.notes[q.key]) txt += ' / ' + S.notes[q.key];
+      }
+      list.appendChild(h('div', {}, [h('b', { text: q.title }), h('p', { text: txt }), h('button', { class: 'link', text: 'Edit', 'aria-label': 'Edit: ' + q.title, onclick: function () { S.fromReview = true; go('q', i); } })]));
+    });
+    box.appendChild(list);
+    box.appendChild(h('div', { class: 'nav' }, [
+      h('button', { class: 'ghost', text: 'Back', onclick: function () { go('q', Q.length - 1); } }),
+      h('button', { text: 'Show me my CEO era', onclick: function () {
+        for (var i = 0; i < Q.length; i++) { var q = Q[i], v = S.answers[q.key]; if (q.type !== 'text' && (!v || !v.length)) { S.fromReview = true; return go('q', i); } }
+        S.edits = {}; go(S.unlocked || careNeeded() ? 'results' : 'email');
+      } })
+    ]));
+    box.appendChild(savebar());
+    show(box);
+  }
+
+  function careNeeded() {
+    return /suicid|kill(ing)? myself|end(ing)? my life|want(ed)? to die|wanna die|self.?harm|hurt(ing)? myself|better off without me/i.test(freeText().replace(/[’]/g, "'"));
+  }
+  function validEmail(email) { return /^[a-z0-9][a-z0-9._+-]*@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email) && email.indexOf('..') < 0; }
+  function mailMessage(res) {
+    if (res.state === 'sent') return 'Your results are on their way. Check your inbox (and spam, just in case).';
+    if (res.state === 'refused') return { recent: 'We already sent a roadmap to that address recently. Check your inbox and spam, or try again later.', busy: "We've hit our email limit for the moment, so this was NOT sent. Copy or save your roadmap and try again tomorrow.", address: "That email doesn't look quite right, so this was NOT sent.", duplicate: 'This request was already received. Check your inbox before trying again.' }[res.code] || 'This was NOT sent. Your roadmap is safe here, so you can copy it or save it as a PDF.';
+    return "We couldn't confirm that it sent. Check your inbox before trying again. Your roadmap is safe here, so you can copy it or save it as a PDF.";
+  }
+  function emailGate() {
+    var payload;
+    try { payload = E.toPayload(Object.assign({}, S.answers, { signals: E.detectSignals(freeText()) })); } catch (e) { return go('review'); }
+    var box = h('div', { class: 'screen' });
+    var f = h('form', { class: 'email gate', novalidate: true, style: 'margin-top:0', html:
+      '<span class="eyebrow">Your results are ready</span><h2>Girl, where should I send your CEO era?</h2>' +
+      '<p>Pop your email in and I\'ll send your full roadmap, pitch starter and positioning statement to your inbox. You\'ll see them on the next screen too.</p>' +
+      '<label class="field">Email address<input type="email" name="email" autocomplete="email" maxlength="254"></label>' +
+      '<label class="hp" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>' +
+      '<label class="check"><input type="checkbox" name="opt"><span>I\'d also love business tips, resources and updates from Chronically Paid.</span></label>' +
+      '<button type="submit">Send me my results</button><p class="msg" role="status"></p>' +
+      '<p class="muted">We use your email, your selected answers and a few topic tags to build and send your results. The words you typed are never sent. Getting your results does not subscribe you to anything.</p>'
+    });
+    var msg = f.querySelector('.msg'), btn = f.querySelector('button[type=submit]'), rid = uid();
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var email = f.elements.email.value.trim();
+      if (!validEmail(email)) { msg.textContent = "That email doesn't look quite right. Can you check it?"; f.elements.email.focus(); return; }
+      function done(text) { S.unlocked = true; S.mail = text; if (S.screen === 'email') go('results'); }
+      if (!CPEmail.connected()) return done(CP_CONFIG.notConnectedMessage);
+      btn.disabled = true; msg.textContent = 'Sending...';
+      CPEmail.send({ email: email, marketing: f.elements.opt.checked, honeypot: f.elements.website.value, rid: rid, payload: payload }).then(function (res) { done(mailMessage(res)); });
+    });
+    box.appendChild(f);
+    box.appendChild(h('div', { class: 'nav' }, [h('button', { class: 'ghost', text: 'Back', onclick: function () { go('review'); } })]));
+    show(box);
+  }
+
+  function freeText() {
+    var parts = [S.story];
+    Object.keys(S.notes).forEach(function (k) { parts.push(S.notes[k]); });
+    Object.keys(S.others).forEach(function (k) {
+      var q = Q.filter(function (x) { return x.key === k; })[0], v = [].concat(S.answers[k] || []);
+      if (q && v.indexOf(q.other) > -1) parts.push(S.others[k]);
+    });
+    return parts.join('\n');
+  }
+  function copy(text, status) {
+    function done() { status.textContent = 'Copied'; setTimeout(function () { status.textContent = ''; }, 2500); }
+    function fallback() {
+      var t = h('textarea'); t.value = text; document.body.appendChild(t); t.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      t.remove(); if (ok) done(); else status.textContent = "Couldn't copy automatically. Select the text and copy it.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  }
+  function uid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'r-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12); }
+
+  function results() {
+    var text = freeText();
+    var a = Object.assign({}, S.answers, { signals: E.detectSignals(text) });
+    var payload;
+    try { payload = E.toPayload(a); a = E.fromPayload(payload); } catch (e) { return go('review'); }
+    var r = E.build(a), secs = E.sections(r);
+    var box = h('div', { class: 'screen' });
+    var hero = h('div', { class: 'hero-result' }, [h('p', { text: 'You are in your' }), h('h1', { text: r.identity.name.replace(/^The /, '') + ' era' }), h('p', { text: r.identity.tag })]);
+    box.appendChild(hero);
+    if (S.mail) box.appendChild(h('p', { class: 'care mailnote', role: 'status', text: S.mail }));
+    if (careNeeded()) {
+      box.appendChild(h('div', { class: 'care', html: "<strong>Before the business stuff:</strong> something you wrote sounded really heavy, and we care about that more than any roadmap. If you might hurt yourself or don't feel safe, please reach a person now. In the US or Canada, call or text <strong>988</strong>. Anywhere else, <a href=\"https://findahelpline.com\" target=\"_blank\" rel=\"noopener\">findahelpline.com</a> lists free local support. If you're in immediate danger, call your local emergency number. Your roadmap will keep." }));
+    }
+    var toc = h('nav', { class: 'toc', 'aria-label': 'Roadmap sections' });
+    box.appendChild(toc);
+    secs.forEach(function (s) {
+      var el = h('section', { class: 'sec', id: 'sec-' + s.id }, [h('h2', { text: s.title }), h('div', { html: s.html })]);
+      if (s.editable) {
+        var ta = h('textarea', { class: 'edit', 'aria-label': 'Edit: ' + s.title });
+        ta.value = S.edits[s.id] != null ? S.edits[s.id] : s.editable;
+        if (s.id === 'pitch') ta.style.minHeight = '260px';
+        ta.addEventListener('input', function () { S.edits[s.id] = ta.value; persist(); });
+        var st = h('span', { class: 'status', role: 'status' });
+        el.appendChild(h('label', { class: 'field', text: 'Make it yours' }, [ta]));
+        el.appendChild(h('div', { class: 'tools' }, [
+          h('button', { text: 'Copy', onclick: function () { copy(ta.value, st); } }),
+          h('button', { class: 'ghost', text: 'Reset', onclick: function () { delete S.edits[s.id]; ta.value = s.editable; persist(); } }), st]));
+      }
+      toc.appendChild(h('button', { type: 'button', text: s.title, onclick: function () {
+        var t = el.querySelector('h2'); t.setAttribute('tabindex', '-1'); el.scrollIntoView({ behavior: 'smooth' }); t.focus({ preventScroll: true });
+      } }));
+      box.appendChild(el);
+    });
+
+    var allStatus = h('span', { class: 'status', role: 'status' });
+    box.appendChild(h('div', { class: 'tools', style: 'margin-top:36px' }, [
+      h('button', { text: 'Copy my whole roadmap', onclick: function () { copy(E.plainText(r), allStatus); } }),
+      CP_CONFIG.hidePrint ? null : h('button', { class: 'ghost', text: 'Print or save as PDF', onclick: function () { window.print(); } }),
+      h('button', { class: 'ghost', text: 'Change my answers', onclick: function () { go('review'); } }), allStatus]));
+
+    var em = h('form', { class: 'email', novalidate: true, html:
+      '<h2>Need another copy?</h2><p>Typo in your email, or changed your answers? Send it again here.</p>' +
+      '<label class="field">Email address<input type="email" name="email" autocomplete="email" maxlength="254"></label>' +
+      '<label class="hp" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>' +
+      '<label class="check"><input type="checkbox" name="opt"><span>I\'d also love business tips, resources and updates from Chronically Paid.</span></label>' +
+      '<button type="submit">Email me my roadmap</button><p class="msg" role="status"></p>' +
+      '<p class="muted">We send your selected answers and a few topic tags to build the email. The words you typed are never sent. Your inbox copy has the original positioning statement and pitch starter, without any edits you made here. You do not need to subscribe to get it.</p>'
+    });
+    var msg = em.querySelector('.msg'), btn = em.querySelector('button[type=submit]'), rid = uid();
+    em.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var email = em.elements.email.value.trim();
+      if (!validEmail(email)) { msg.textContent = "That email doesn't look quite right. Can you check it?"; em.elements.email.focus(); return; }
+      if (!CPEmail.connected()) { msg.textContent = CP_CONFIG.notConnectedMessage; return; }
+      btn.disabled = true; msg.textContent = 'Sending...';
+      CPEmail.send({ email: email, marketing: em.elements.opt.checked, honeypot: em.elements.website.value, rid: rid, payload: payload }).then(function (res) {
+        if (res.state !== 'sent') btn.disabled = false;
+        msg.textContent = mailMessage(res);
+      });
+    });
+    box.appendChild(em);
+    box.appendChild(savebar());
+    show(box);
+  }
+
+  function render() { ({ welcome: welcome, q: question, review: review, email: emailGate, results: results }[S.screen] || welcome)(); }
+  window.__cpLoad = function (answers, story) { S = fresh(); S.answers = JSON.parse(JSON.stringify(answers)); S.story = story || ''; S.unlocked = true; go('results'); };
+  render();
+})();
+</script>
+</body>
+</html>

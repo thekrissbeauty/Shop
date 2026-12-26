@@ -50,10 +50,11 @@ function currentBookingMarkup(){
 function currentCheckoutMarkup(){
   return `<section class="wrap"><button class="back" onclick="go('cart')">← Your bag</button><span class="eyebrow highlight">CURRENT EDITION · GUMROAD</span><h2>Checkout ♡</h2><div class="paper"><p>Each item opens its existing Gumroad listing at the current price. Gumroad handles payment, delivery and receipts. The local bag is only a review list; there is no combined checkout here.</p>${bag.length?bag.filter(i=>checkoutListings[i]).map(i=>`<div class="cartline"><span>${products[i].name} · ${money(products[i].price)}</span><a href="${checkoutListings[i].productUrl}" target="_blank" rel="noopener noreferrer" aria-label="View current edition on Gumroad · ${products[i].name}">View current edition on Gumroad →</a></div>`).join(''):'<p>Your bag is empty.</p>'}<div class="notice">Choose each guide, dashboard or bundle on Gumroad. Services are booked separately.</div><button onclick="go('shop')">Continue exploring →</button></div></section>`;
 }
+products[6].was=185;
 const life=products.length;
 const lifeUrl='https://soft-rich-life-os-customer.energeticlily2048.chatgpt.site/';
 const lifeImg='https://public-files.gumroad.com/ngvajci8cgdf0ur8bu2kskz5lcxe';
-products.push({name:'The Soft & Rich Life OS',price:49,kind:'Founder Edition · Early Access',cover:lifeImg,thumbnail:lifeImg,desc:'Put your vision board, daily plans and personal goals in one customizable dashboard.',items:['Digital vision board','Life planner and gentle accountability dashboard','One personal founder license'],note:'Sign in before purchase with the same email you’ll use at checkout. Your receipt includes your activation key.'});
+products.push({name:'The Soft & Rich Life OS',price:49,kind:'Founder Edition · Early Access',cover:lifeImg,thumbnail:lifeImg,desc:'Put your vision board, daily plans and personal goals in one customizable dashboard.',items:['Digital vision board','Life planner and gentle accountability dashboard','One personal founder license'],note:'Your receipt includes your activation key.'});
 checkoutListings[life]={productUrl:'https://krissbeauty.gumroad.com/l/soft-rich-life-os',currentPrice:49};
 const guides=[0,4,1,3,5];
 const formURL='https://docs.google.com/forms/d/e/1FAIpQLSfTAXH91acO4Y1H_FQ7oQeY-v5MGhI2bh3Z7vzBiSozdrxAlQ/viewform';
